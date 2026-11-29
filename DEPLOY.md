@@ -1,4 +1,4 @@
-# SNS文章收藏夾 V3.4.29 交付與手動上傳說明
+# SNS文章收藏夾 V3.4.30 交付與手動上傳說明
 
 > 本次只製作本機完整安裝包與測試報告。**沒有**建立 Git 分支、沒有 commit／push、沒有操作 GitHub／Vercel、沒有部署 Production。正式上傳由猴猴自行手動處理。
 
@@ -6,33 +6,38 @@
 
 | 項目 | 內容 |
 |---|---|
-| 本次版本 | `sns-bookmark-v3.4.29-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.29`；app-version 3.4.29；build 2026-11-25 20:45） |
-| 開發基準 | V3.4.28 正式版（`sns-bookmark-v3.4.28-complete-docfix.zip`）；原始包未修改 |
-| 交付方式 | 猴猴手動上傳；不建立分支 |
+| 本次版本 | `sns-bookmark-v3.4.30-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.30`；app-version 3.4.30；build 2026-11-29 20:13） |
+| 開發基準 | 使用者本次提供的 V3.4.29 完整安裝包（不修改、不覆蓋原包） |
+| 交付方式 | 猴猴手動上傳；沿用單一 `main` 分支，不建立新分支 |
 | 正式網址 | https://littlemonkey805-sns-bookmark.vercel.app/（本次未存取或部署） |
 
 ## 二、本次修改範圍
 
-- `index.html`：加一行 CSS `.tgr[hidden]{display:none!important}`，修正標籤篩選「搜尋」模式不符合的標籤沒有隱藏；版本號。
-- `package.json`：版本號更新。
-- `README.md`、`CHANGELOG.md`、`USER_GUIDE.md`、`DEPLOY.md`、`TEST_REPORT.md`：更新說明；舊報告改名為 `TEST_REPORT-V3.4.28.md` 保留。
-- 不改 `api/`、`admin-setup/Code.gs`、OAuth／Google 權限、Vercel Function、環境變數或 Google 試算表欄位。
+- `index.html`：
+  - 側邊欄拖曳把手 `#sbrz` 在底部批次操作列 `#bb` 顯示時，將可拖曳高度限制在批次列上緣；監聽批次列的顯示／尺寸變化並重新計算位置。
+  - 新增／編輯收藏視窗中，`#pd` 原貼文發布日輸入框與 `.mdw select` 待回顧月份／日期選單統一高度為 `40px × --ui`。
+  - 更新 `app-version`、`app-build`。
+- `package.json`：版本號更新為 3.4.30。
+- `README.md`、`CHANGELOG.md`、`USER_GUIDE.md`、`DEPLOY.md`、`TEST_REPORT.md`：更新本次版本資訊；V3.4.29 舊測試報告改名為 `TEST_REPORT-V3.4.29.md` 保留。
+- 不修改收藏資料結構、`api/`、`admin-setup/Code.gs`、OAuth／Google 權限、Vercel Function、環境變數或 Google 試算表欄位。
 
 ## 三、資料相容性
 
-- 沒有改任何資料欄位或儲存方式；只影響畫面顯示。
+- 本次只調整介面定位與控制項尺寸，沒有變更收藏資料欄位、資料序列化或同步格式。
+- V3.4.29 的既有標籤搜尋修正、「不需下載」功能及 Google Maps 多地點功能均保留。
 
 ## 四、手動上傳前檢查
 
-1. 解壓 `sns-bookmark-v3.4.29-complete.zip`，確認資料夾名稱為 `sns-bookmark-v3.4.29`。
-2. 上傳前保留目前正式版的備份，並確認回復方式。
-3. 依猴猴原本的手動上傳流程更新；本次沒有代為操作遠端儲存庫或部署。
-4. 上線後：打開標籤篩選 → 切到「搜尋」→ 輸入「食」，確認只剩含「食」的標籤；輸入找不到的字，確認只顯示「找不到符合…的標籤」；清空後完整清單恢復；勾選後按「套用」照常篩選。
-5. 桌機、手機各驗收一次。
+1. 解壓 `sns-bookmark-v3.4.30-complete.zip`，確認資料夾名稱為 `sns-bookmark-v3.4.30`。
+2. 上傳前保留目前 Production 部署與收藏資料備份。
+3. 將解壓後資料夾內的檔案更新到 GitHub 專案根目錄，沿用 `main` 單一分支；本次沒有代為 commit、push 或部署。
+4. GitHub Commit changes 建議訊息：`V3.4.30：修正批次工具列遮擋與日期欄位對齊`
+5. Vercel 最新 Production 部署 Ready 後，打開正式網站，進入批次模式確認左側拖曳把手不會遮住底部批次操作列；再開啟新增／編輯收藏，確認發布日期與待回顧月份／日期選單等高。
+6. 桌機與真實手機各驗收一次；真實 Google Sheets 讀寫另行確認。
 
 ## 五、未完成驗收項目
 
-請參考 `TEST_REPORT.md`。V3.4.29 已完成標籤搜尋修正的電腦自動化測試與手機模擬測試（16／16）；未在真的手機上驗收。
+請參考 `TEST_REPORT.md`。本次完成 ZIP 完整性、版本資訊、修改差異及靜態程式檢查；真實手機、正式雲端資料和 Vercel Production 尚未驗收。
 
 ---
 

@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="3.4.29">
-<meta name="app-build" content="2026-11-25 20:45">
+<meta name="app-version" content="3.4.30">
+<meta name="app-build" content="2026-11-29 20:13">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNS文章收藏夾｜SNS Bookmark</title>
 <meta name="application-name" content="SNS文章收藏夾">
@@ -1445,6 +1445,8 @@ td .tnp{display:flex;align-items:center;justify-content:center;text-align:center
 #dlg .g2:not(.g2n){margin-top:calc(4px*var(--ui))}/* 備註框→日期 12 */
 #dlg .g2:not(.g2n) label+*{margin-top:calc(-2px*var(--ui))}/* 日期字→框 6 */
 @media(max-width:560px){#dlg .g2:not(.g2n)>div+div{margin-top:calc(12px*var(--ui))}}/* 手機：發布日框→待回顧日期 12（原本 0） */
+/* V3.4.30：原貼文發布日與待回顧日期（月／日）控制項統一高度，避免原生 date input 與 select 垂直錯位 */
+#dlg #pd,#dlg .mdw select{height:calc(40px*var(--ui));min-height:calc(40px*var(--ui));box-sizing:border-box}
 #dlg #shw{margin-top:calc(4px*var(--ui))}#dlg #shw>label{display:block}/* 不回顧→截圖 12（電腦原本 11、手機 12，統一以整行計算） */
 #dlg .upb{margin-top:calc(5px*var(--ui))}/* 截圖字→按鈕 5 */
 #dlg #ust{margin-top:calc(4px*var(--ui))}/* 按鈕→小字 4 */
@@ -2325,7 +2327,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sgm').style.disp
 /* V3.2.7／V3.2.8：側邊欄寬度拖曳。拖曳條放在 body（固定定位），位置跟著側邊欄：電腦在側邊欄與卡片區之間的空隙正中，
    手機在抽屜右邊緣（抽屜開著才出現，疊在半透明背景上方，所以按住它不會關掉抽屜）。
    拖曳只改 #sbws 這段樣式（不碰 <html> 的主題設定）。V3.2.8 起寬度只在這次載入期間有效（電腦、手機分開），不存到下次。按兩下恢復預設寬度。 */
-(()=>{const sb=$('#sb'),st=$('#sbws'),R=document.documentElement,lay=$('#lay');if(!sb||!st||!window.snsSbwCss)return;
+(()=>{const sb=$('#sb'),st=$('#sbws'),R=document.documentElement,lay=$('#lay'),bb=$('#bb');if(!sb||!st||!window.snsSbwCss)return;
  const h=document.createElement('div');h.id='sbrz';h.setAttribute('role','separator');h.setAttribute('aria-orientation','vertical');h.setAttribute('aria-label','調整側邊欄寬度');h.title='拖曳調整側邊欄寬度（按兩下恢復預設）';h.tabIndex=0;h.hidden=true;const gp=document.createElement('span');gp.className='sbgrip';gp.setAttribute('aria-hidden','true');h.appendChild(gp);document.body.appendChild(h);/* V3.2.8：中央握把 */
  const K={d:'sbwd',m:'sbwm'},mob=()=>matchMedia('(max-width:900px)').matches,md=()=>mob()?'m':'d';
  const ui=()=>parseFloat(getComputedStyle(R).getPropertyValue('--ui'))||1;
@@ -2337,9 +2339,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sgm').style.disp
  const css=()=>{st.textContent=window.snsSbwCss(cur.d,cur.m)};
  const setW=w=>{const L=lim(),v=Math.max(L.min,Math.min(L.max,w));cur[md()]=v/L.u;css();return v};
  const aria=()=>{const L=lim(),w=sb.getBoundingClientRect().width;h.setAttribute('aria-valuemin',Math.round(L.min));h.setAttribute('aria-valuemax',Math.round(L.max));h.setAttribute('aria-valuenow',Math.round(w))};
- const place=()=>{const r=sb.getBoundingClientRect(),m=mob(),L=lim(),show=r.width>0&&r.height>0&&(!m||sb.classList.contains('open'))&&getComputedStyle(sb).display!=='none'&&(L.max-L.min>=2||!!dg);/* 沒有可調整的空間（例如手機特大時抽屜已占滿畫面）就不顯示拖曳條 */h.hidden=!show;if(!show)return;
+ const place=()=>{const r=sb.getBoundingClientRect(),m=mob(),L=lim(),show=r.width>0&&r.height>0&&(!m||sb.classList.contains('open'))&&getComputedStyle(sb).display!=='none'&&(L.max-L.min>=2||!!dg);/* 沒有可調整的空間（例如手機特大時抽屜已占滿畫面）就不顯示拖曳條 */if(!show){h.hidden=true;return}
   const hw=h.offsetWidth||(m?26:12);let x;if(m)x=r.right-1.5;else{const g=lay?parseFloat(getComputedStyle(lay).columnGap)||16:16;x=r.right+g/2}
-  const top=Math.max(0,r.top)+(m?0:8),bot=Math.min(innerHeight,r.bottom)-(m?0:8);h.style.left=(x-hw/2)+'px';h.style.top=top+'px';h.style.height=Math.max(0,bot-top)+'px'};
+  const top=Math.max(0,r.top)+(m?0:8),rawBot=Math.min(innerHeight,r.bottom)-(m?0:8),br=bb&&getComputedStyle(bb).display!=='none'?bb.getBoundingClientRect():null,bot=br&&br.height>0?Math.min(rawBot,br.top):rawBot;/* 批次操作列固定在視窗底部：拖曳把手在其上緣停止，不覆蓋按鈕 */if(bot<=top){h.hidden=true;return}h.hidden=false;h.style.left=(x-hw/2)+'px';h.style.top=top+'px';h.style.height=(bot-top)+'px'};
  let raf=0,until=0;const follow=()=>{place();if(performance.now()<until)raf=requestAnimationFrame(follow);else raf=0};
  const track=ms=>{until=performance.now()+ms;if(!raf)raf=requestAnimationFrame(follow)};
  const done=()=>{wr(K[md()],cur[md()]);aria();try{window.dispatchEvent(new Event('resize'))}catch(e){}track(120)};
@@ -2360,7 +2362,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sgm').style.disp
  h.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();if(paused)return;cur[md()]=0;css();done()});
  h.addEventListener('keydown',e=>{if(paused)return;const L=lim(),w=sb.getBoundingClientRect().width;let v=null;if(e.key==='ArrowLeft')v=w-16;else if(e.key==='ArrowRight')v=w+16;else if(e.key==='Home')v=L.min;else if(e.key==='End')v=L.max;if(v==null)return;e.preventDefault();e.stopPropagation();setW(v);done()});
  new MutationObserver(()=>track(400)).observe(sb,{attributes:true,attributeFilter:['class','style']});
- if(window.ResizeObserver)new ResizeObserver(()=>track(60)).observe(sb);
+  if(window.ResizeObserver){new ResizeObserver(()=>track(60)).observe(sb);if(bb)new ResizeObserver(()=>track(60)).observe(bb)}
+  if(bb)new MutationObserver(()=>track(80)).observe(bb,{attributes:true,attributeFilter:['style']});
  addEventListener('resize',()=>track(60));addEventListener('scroll',()=>track(30),{passive:true,capture:true});
  sb.addEventListener('transitionend',()=>track(30));
  window.snsSbw={lim,cur,place,setW,reset:()=>{cur.d=cur.m=0;css();track(60)},paused:()=>paused,modalOpen};syncM();
