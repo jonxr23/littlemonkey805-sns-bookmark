@@ -6,7 +6,7 @@
 
 | 項目 | 內容 |
 |---|---|
-| 本次版本 | `sns-bookmark-v3.4.30-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.30`；app-version 3.4.30；build 2026-11-29 20:13） |
+| 本次版本 | `sns-bookmark-v3.4.30-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.30`；app-version 3.4.30；build 2026-11-29 21:07） |
 | 開發基準 | 使用者本次提供的 V3.4.29 完整安裝包（不修改、不覆蓋原包） |
 | 交付方式 | 猴猴手動上傳；沿用單一 `main` 分支，不建立新分支 |
 | 正式網址 | https://littlemonkey805-sns-bookmark.vercel.app/（本次未存取或部署） |
@@ -15,7 +15,8 @@
 
 - `index.html`：
   - 側邊欄拖曳把手 `#sbrz` 在底部批次操作列 `#bb` 顯示時，將可拖曳高度限制在批次列上緣；監聽批次列的顯示／尺寸變化並重新計算位置。
-  - 新增／編輯收藏視窗中，`#pd` 原貼文發布日輸入框與 `.mdw select` 待回顧月份／日期選單統一高度為 `40px × --ui`。
+  - 新增／編輯收藏視窗中，`#pd` 原貼文發布日輸入框與 `.mdw select` 待回顧月份／日期選單維持 `40px × --ui`。
+  - 修正 `.mdw` 繼承 `.xw { flex:1 }` 導致的垂直偏移：當左側 `#pn` 顯示自動偵測提示、使 `.g2` 左右欄等高時，右側 `.mdw` 不再垂直伸展，月份／日期選單上緣與 `#pd` 對齊。
   - 更新 `app-version`、`app-build`。
 - `package.json`：版本號更新為 3.4.30。
 - `README.md`、`CHANGELOG.md`、`USER_GUIDE.md`、`DEPLOY.md`、`TEST_REPORT.md`：更新本次版本資訊；V3.4.29 舊測試報告改名為 `TEST_REPORT-V3.4.29.md` 保留。
@@ -31,8 +32,8 @@
 1. 解壓 `sns-bookmark-v3.4.30-complete.zip`，確認資料夾名稱為 `sns-bookmark-v3.4.30`。
 2. 上傳前保留目前 Production 部署與收藏資料備份。
 3. 將解壓後資料夾內的檔案更新到 GitHub 專案根目錄，沿用 `main` 單一分支；本次沒有代為 commit、push 或部署。
-4. GitHub Commit changes 建議訊息：`V3.4.30：修正批次工具列遮擋與日期欄位對齊`
-5. Vercel 最新 Production 部署 Ready 後，打開正式網站，進入批次模式確認左側拖曳把手不會遮住底部批次操作列；再開啟新增／編輯收藏，確認發布日期與待回顧月份／日期選單等高。
+4. GitHub Commit changes 建議訊息：`V3.4.30：修正待回顧日期垂直偏移（保留批次列避讓）`
+5. Vercel 最新 Production 部署 Ready 後，打開正式網站，進入批次模式確認左側拖曳把手不會遮住底部批次操作列；再開啟新增／編輯收藏，使用會顯示「自動偵測，可修改」提示的發布日期狀態，確認發布日輸入框與右側月份／日期選單的上緣、下緣對齊（不能只檢查高度數值）。
 6. 桌機與真實手機各驗收一次；真實 Google Sheets 讀寫另行確認。
 
 ## 五、未完成驗收項目
