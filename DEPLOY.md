@@ -1,4 +1,4 @@
-# SNS文章收藏夾 V3.4.30 交付與手動上傳說明
+# SNS文章收藏夾 V3.4.31 交付與手動上傳說明
 
 > 本次只製作本機完整安裝包與測試報告。**沒有**建立 Git 分支、沒有 commit／push、沒有操作 GitHub／Vercel、沒有部署 Production。正式上傳由猴猴自行手動處理。
 
@@ -6,39 +6,42 @@
 
 | 項目 | 內容 |
 |---|---|
-| 本次版本 | `sns-bookmark-v3.4.30-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.30`；app-version 3.4.30；build 2026-11-29 21:07） |
-| 開發基準 | 使用者本次提供的 V3.4.29 完整安裝包（不修改、不覆蓋原包） |
+| 本次版本 | `sns-bookmark-v3.4.31-complete.zip`（解壓後資料夾 `sns-bookmark-v3.4.31`；app-version 3.4.31；build 2026-12-02 22:12） |
+| 開發基準 | 使用者目前最後一版 V3.4.30 修正版完整安裝包（原包保留不動） |
 | 交付方式 | 猴猴手動上傳；沿用單一 `main` 分支，不建立新分支 |
 | 正式網址 | https://littlemonkey805-sns-bookmark.vercel.app/（本次未存取或部署） |
 
 ## 二、本次修改範圍
 
-- `index.html`：
-  - 側邊欄拖曳把手 `#sbrz` 在底部批次操作列 `#bb` 顯示時，將可拖曳高度限制在批次列上緣；監聽批次列的顯示／尺寸變化並重新計算位置。
-  - 新增／編輯收藏視窗中，`#pd` 原貼文發布日輸入框與 `.mdw select` 待回顧月份／日期選單維持 `40px × --ui`。
-  - 修正 `.mdw` 繼承 `.xw { flex:1 }` 導致的垂直偏移：當左側 `#pn` 顯示自動偵測提示、使 `.g2` 左右欄等高時，右側 `.mdw` 不再垂直伸展，月份／日期選單上緣與 `#pd` 對齊。
-  - 更新 `app-version`、`app-build`。
-- `package.json`：版本號更新為 3.4.30。
-- `README.md`、`CHANGELOG.md`、`USER_GUIDE.md`、`DEPLOY.md`、`TEST_REPORT.md`：更新本次版本資訊；V3.4.29 舊測試報告改名為 `TEST_REPORT-V3.4.29.md` 保留。
-- 不修改收藏資料結構、`api/`、`admin-setup/Code.gs`、OAuth／Google 權限、Vercel Function、環境變數或 Google 試算表欄位。
+- `index.html`：共用「新增資料夾」視窗新增「再建一個」按鈕，放在「取消」與「建立」中間。
+  - 按「再建一個」建立成功後，視窗保持開啟、名稱欄位清空。
+  - 將剛建立的完整資料夾路徑設定為下一次建立的上層，並展開其祖先路徑。
+  - 清除位置搜尋文字，確保新上層在樹狀清單中可見；使用者仍可手動改選「最上層」或其他資料夾。
+  - 每次成功建立都呼叫既有 `onDone` 回呼，讓左側資料夾樹及資料夾選擇視窗更新。
+  - 建立失敗時保留名稱與目前上層；「建立」維持原本建立後關閉視窗的行為。
+  - 更新 `app-version`、`app-build` 及版本 fallback。
+- `package.json`：版本號更新為 3.4.31。
+- `README.md`、`CHANGELOG.md`、`USER_GUIDE.md`、`DEPLOY.md`、`TEST_REPORT.md`：更新本次版本及操作說明；V3.4.30 原測試報告改名為 `TEST_REPORT-V3.4.30.md` 保留，V3.4.30 初版報告仍保留為 `TEST_REPORT-V3.4.30-initial.md`。
+- 不修改收藏資料結構、Google Sheets 欄位、`api/`、`admin-setup/Code.gs`、OAuth／Google 權限、Vercel Function、環境變數或既有收藏資料。
 
-## 三、資料相容性
+## 三、操作與資料行為
 
-- 本次只調整介面定位與控制項尺寸，沒有變更收藏資料欄位、資料序列化或同步格式。
-- V3.4.29 的既有標籤搜尋修正、「不需下載」功能及 Google Maps 多地點功能均保留。
+1. 「再建一個」每次成功建立一筆資料夾後，新的資料夾會成為下一筆的上層；也能在樹狀清單手動切換上層。
+2. 已成功建立的資料夾會立即保存；之後按「取消」只關閉視窗，不會刪除先前已建立的資料夾。
+3. 名稱空白、含禁止字元、同一上層下重名或雲端建立失敗時，不會清空輸入內容，也不會改變目前上層選擇。
 
 ## 四、手動上傳前檢查
 
-1. 解壓 `sns-bookmark-v3.4.30-complete.zip`，確認資料夾名稱為 `sns-bookmark-v3.4.30`。
+1. 解壓 `sns-bookmark-v3.4.31-complete.zip`，確認資料夾名稱為 `sns-bookmark-v3.4.31`。
 2. 上傳前保留目前 Production 部署與收藏資料備份。
 3. 將解壓後資料夾內的檔案更新到 GitHub 專案根目錄，沿用 `main` 單一分支；本次沒有代為 commit、push 或部署。
-4. GitHub Commit changes 建議訊息：`V3.4.30：修正待回顧日期垂直偏移（保留批次列避讓）`
-5. Vercel 最新 Production 部署 Ready 後，打開正式網站，進入批次模式確認左側拖曳把手不會遮住底部批次操作列；再開啟新增／編輯收藏，使用會顯示「自動偵測，可修改」提示的發布日期狀態，確認發布日輸入框與右側月份／日期選單的上緣、下緣對齊（不能只檢查高度數值）。
-6. 桌機與真實手機各驗收一次；真實 Google Sheets 讀寫另行確認。
+4. GitHub Commit changes 建議訊息：`V3.4.31：新增資料夾可連續建立，並自動沿用上層`。
+5. Vercel 最新 Production 部署 Ready 後，分別從左側「＋新增」及收藏表單的「選擇資料夾」→「＋新增資料夾」測試：建立「泰國」下的「曼谷」，按「再建一個」後建立「水門」；確認視窗不關閉、上層自動變成「泰國 → 曼谷」。再手動改選「泰國」建立「清邁」，最後按「建立」確認會正常關閉。
+6. 再測空白名稱、同層重名及雲端建立失敗，確認原輸入和上層選擇保留。桌機與真實手機各驗收一次，並確認正式 Google Sheets 寫入。
 
 ## 五、未完成驗收項目
 
-請參考 `TEST_REPORT.md`。本次完成 ZIP 完整性、版本資訊、修改差異及靜態程式檢查；真實手機、正式雲端資料和 Vercel Production 尚未驗收。
+請參考 `TEST_REPORT.md`。本次完成本機 Chromium／Playwright 功能測試、JavaScript 語法檢查及 ZIP 完整性檢查；真實手機、正式 Google Sheets 讀寫及 Vercel Production 尚未驗收。
 
 ---
 

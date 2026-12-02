@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="3.4.30">
-<meta name="app-build" content="2026-11-29 21:07">
+<meta name="app-version" content="3.4.31">
+<meta name="app-build" content="2026-12-02 22:12">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNS文章收藏夾｜SNS Bookmark</title>
 <meta name="application-name" content="SNS文章收藏夾">
@@ -1596,7 +1596,7 @@ button.mpo .mpic{width:calc(20px*var(--ui));height:calc(20px*var(--ui))}
 <div id="uim" class="ov" role="dialog" aria-modal="true" aria-labelledby="uimt"><div class="box uisb"><div class="row mh"><b id="uimt">🔍 介面大小</b><button type="button" id="uix" title="關閉" aria-label="關閉">✕</button></div><div class="mb"><div class="uisg" role="radiogroup" aria-label="介面大小"><button type="button" class="chip" data-uisz="s" role="radio">小<small>85%</small></button><button type="button" class="chip" data-uisz="m" role="radio">中<small>100%（預設）</small></button><button type="button" class="chip" data-uisz="l" role="radio">大<small>135%</small></button><button type="button" class="chip" data-uisz="xl" role="radio">特大<small>150%</small></button></div><div class="uish">文字、按鈕、輸入框、卡片、圖示、彈出視窗與側邊欄會一起調整。只套用在這台裝置（電腦、手機各自設定，不會同步到雲端）。</div></div></div></div>
 <div id="fbm" style="display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:calc(14px*var(--ui));background:rgba(20,18,15,.45);backdrop-filter:blur(calc(6px*var(--ui)));-webkit-backdrop-filter:blur(calc(6px*var(--ui)))"><div class="box" style="width:min(92vw,calc(560px*var(--ui)));max-height:90vh;overflow:auto;gap:calc(12px*var(--ui))"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:calc(12px*var(--ui))"><div style="font-size:calc(15px*var(--ui));line-height:1.7"><b>💬 給小猴的意見回饋：</b><br>有什麼問題或想許願調整的都可以跟我說哦！雖然…我不見得會改哈哈哈哈🤣</div><button type="button" id="fbx" aria-label="關閉" title="關閉">✕</button></div><input id="fbn" maxlength="30" placeholder="尼素誰？不寫就是匿名喔～"><textarea id="fbt" style="min-height:calc(160px*var(--ui))" placeholder="在這裡輸入你想對小猴說的話..."></textarea><input id="fbr" type="hidden" name="systemRealName"><div id="fbs2" style="font-size:calc(13px*var(--ui));color:var(--mut)"></div><div class="row"><button class="pri" id="fbs">送出</button></div></div></div>
 <div id="catm" class="ov" role="dialog" aria-modal="true" aria-labelledby="catt" style="z-index:var(--z-ov,25)"><div class="box catb"><div class="row mh"><b id="catt">📁 選擇資料夾</b><button type="button" id="catx" title="完成" aria-label="完成">✕</button></div><div class="mb" id="catc"><div><div style="font-size:calc(12px*var(--ui));color:var(--mut);margin-bottom:calc(4px*var(--ui))">已選資料夾（點 × 取消）</div><div id="csel2" class="csel"></div></div><div id="catslot"></div><div class="cmsg" id="catmsg" aria-live="polite"></div></div><div class="mf"><button type="button" id="catn">＋新增資料夾</button><button type="button" class="pri" id="catok">完成</button></div></div></div>
-<div id="mkf" class="ov" role="dialog" aria-modal="true" aria-labelledby="mkft" style="z-index:var(--z-top,27)"><div class="box mkfb"><div class="row mh"><b id="mkft">＋ 新增資料夾</b></div><div class="mb"><label style="margin:0">放在哪裡（點選一個位置）</label><div class="mkp" id="mkp"></div><div class="xw fqw"><input id="mkq" type="text" enterkeyhint="search" autocomplete="off" placeholder="搜尋資料夾（例如 Fre 或 cky）" aria-label="搜尋放置位置"><button type="button" class="xc" id="mkqx" title="清除搜尋" aria-label="清除搜尋">✕</button></div><div id="mkt" role="listbox" aria-label="選擇放置位置"></div><label style="margin:0" for="mkn">新資料夾名稱</label><input id="mkn" autocomplete="off" placeholder="例如 FreenBecky"><div class="cmsg" id="mkm" aria-live="polite"></div></div><div class="mf"><button type="button" id="mkc">取消</button><button type="button" class="pri" id="mko">建立</button></div></div></div>
+<div id="mkf" class="ov" role="dialog" aria-modal="true" aria-labelledby="mkft" style="z-index:var(--z-top,27)"><div class="box mkfb"><div class="row mh"><b id="mkft">＋ 新增資料夾</b></div><div class="mb"><label style="margin:0">放在哪裡（點選一個位置）</label><div class="mkp" id="mkp"></div><div class="xw fqw"><input id="mkq" type="text" enterkeyhint="search" autocomplete="off" placeholder="搜尋資料夾（例如 Fre 或 cky）" aria-label="搜尋放置位置"><button type="button" class="xc" id="mkqx" title="清除搜尋" aria-label="清除搜尋">✕</button></div><div id="mkt" role="listbox" aria-label="選擇放置位置"></div><label style="margin:0" for="mkn">新資料夾名稱</label><input id="mkn" autocomplete="off" placeholder="例如 FreenBecky"><div class="cmsg" id="mkm" aria-live="polite"></div></div><div class="mf"><button type="button" id="mkc">取消</button><button type="button" id="mka">再建一個</button><button type="button" class="pri" id="mko">建立</button></div></div></div>
 <div id="qfab" aria-label="快捷操作"><button type="button" class="qf" id="qfa" tabindex="-1" aria-label="新增收藏">＋新增</button><button type="button" class="qf" id="qft" tabindex="-1" aria-label="回到頁面最上方">↑Top</button><button type="button" id="qfm" aria-label="快捷操作（可拖曳移動）" aria-expanded="false" title="快捷操作（可拖曳移動）">…</button></div>
 <div id="pvm" class="ov" role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="box pvb"><div class="row mh"><b id="pvt">收藏明細</b><button type="button" id="pvx" title="關閉" aria-label="關閉">✕</button></div><div class="mb" id="pvc"></div><div class="mf"><button type="button" id="pvd">刪除</button><button type="button" id="pve">編輯</button><button type="button" id="pvn">取消</button></div></div></div>
 <div id="annm" class="ov" role="dialog" aria-modal="true" aria-labelledby="annt"><div class="box hlpb"><div class="row mh"><b id="annt"><span class="att">📢 公 告 ：</span><span class="ats">(小猴的廢話時間🐵)</span></b><button type="button" id="annx" title="關閉" aria-label="關閉">✕</button></div><div class="mb" id="annc"></div></div></div>
@@ -3049,9 +3049,30 @@ const MKF=(()=>{const el=$('#mkf');let par='',q='',open3=new Set(),done=null,fb=
  $('#mkn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#mko').click()}};
  $('#mkc').onclick=()=>close(false);
  el.addEventListener('mousedown',e=>{if(e.target===el)close(false)});
- $('#mko').onclick=async()=>{const raw=$('#mkn').value.trim(),n=nm(raw).replace(/^\/+|\/+$/g,'');if(!n||n.includes('/')){$('#mkm').textContent=!n?'請輸入新資料夾名稱':'名稱裡不能有「/」或「→」';return}
-  const p=(par?par+'/':'')+n;if(fp().includes(p)){$('#mkm').textContent='這個資料夾已經有了：'+p.replace(/\//g,' → ');return}
-  $('#mko').disabled=true;$('#mkm').textContent='建立中…';try{const r=await mk(par,n);const cb=done;close(true);cb&&cb(r);note2('已建立資料夾：'+r.replace(/\//g,' → '))}catch(x){$('#mkm').textContent='建立失敗：'+(x.message||x.code||'')}finally{$('#mko').disabled=false}};
+ const createFolder=async(keepOpen)=>{
+  const raw=$('#mkn').value.trim(),n=nm(raw).replace(/^\/+|\/+$/g,'');
+  if(!n||n.includes('/')){$('#mkm').textContent=!n?'請輸入新資料夾名稱':'名稱裡不能有「/」或「→」';return}
+  const p=(par?par+'/':'')+n;
+  if(fp().includes(p)){$('#mkm').textContent='這個資料夾已經有了：'+p.replace(/\//g,' → ');return}
+  const createBtn=$('#mko'),againBtn=$('#mka'),cancelBtn=$('#mkc');
+  createBtn.disabled=true;againBtn.disabled=true;cancelBtn.disabled=true;$('#mkm').textContent='建立中…';
+  try{
+   const r=await mk(par,n),cb=done,path=r.replace(/\//g,' → ');
+   if(keepOpen){
+    // 「再建一個」成功後，將新資料夾設為下一個上層；清除搜尋以確保新位置在樹狀清單中可見。
+    par=r;q='';$('#mkq').value='';const parts=r.split('/');
+    for(let i=1;i<=parts.length;i++)open3.add(parts.slice(0,i).join('/'));
+    $('#mkn').value='';draw();$('#mkm').textContent='已建立：'+path+'；下一個資料夾將放在這裡';
+    try{cb&&cb(r)}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}
+    if(snsAutoFocusOK())setTimeout(()=>{try{$('#mkn').focus()}catch(e){}},0);
+   }else{
+    close(true);try{cb&&cb(r)}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}note2('已建立資料夾：'+path);
+   }
+  }catch(x){$('#mkm').textContent='建立失敗：'+(x.message||x.code||'')}
+  finally{createBtn.disabled=false;againBtn.disabled=false;cancelBtn.disabled=false}
+ };
+ $('#mka').onclick=()=>createFolder(true);
+ $('#mko').onclick=()=>createFolder(false);
  return{open:openF,close,isOpen:()=>el.classList.contains('o')}})();
 window.snsMkf=MKF;
 $('#fa').onclick=()=>MKF.open({parent:sel.c||'',onDone:p=>{const s=p.split('/');for(let i=1;i<s.length;i++)open.add(s.slice(0,i).join('/'));$('#fdm').textContent='已建立：'+p.replace(/\//g,' → ');setTimeout(()=>{if($('#fdm').textContent.startsWith('已建立：'))$('#fdm').textContent=''},6000);render()}});
@@ -3265,7 +3286,7 @@ const GG=window.snsGoogle;
   const st=$('#st');if(st)st.classList.toggle('lgdup',show&&st.textContent.trim()===ST)};
  if(GG){const su=GG.setUser.bind(GG);GG.setUser=u=>{su(u);upd()}}
  const st=$('#st');if(st)new MutationObserver(upd).observe(st,{childList:true,characterData:true,subtree:true});
- window.snsLoginHint=upd;upd()})();window.SNS_VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||'3.4.30';/* V3.2.4：版本號改讀 app-version，公告視窗底部不再停在 3.2.0 */
+ window.snsLoginHint=upd;upd()})();window.SNS_VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||'3.4.31';/* V3.2.4：版本號改讀 app-version，公告視窗底部不再停在 3.2.0 */
 const note=t=>{$('#st').textContent=t;setTimeout(()=>{if($('#st').textContent===t)$('#st').textContent=''},5000)};
 const A={tok:'',exp:0,sub:'',tsub:'',locked:false};
 const gisReady=()=>new Promise((res,rej)=>{let n=0;(function w(){if(window.google&&google.accounts&&google.accounts.oauth2)return res();if(++n>100)return rej(new Error('Google 登入元件載入失敗，請檢查網路'));setTimeout(w,100)})()});
