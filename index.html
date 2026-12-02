@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="app-version" content="3.4.31">
-<meta name="app-build" content="2026-12-02 22:12">
+<meta name="app-build" content="2026-12-02 23:28">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNS文章收藏夾｜SNS Bookmark</title>
 <meta name="application-name" content="SNS文章收藏夾">
@@ -3036,14 +3036,14 @@ window.snsPlace=(trigger,pop,o)=>{o=o||{};const P=8,vv=window.visualViewport,VW=
    電腦（有滑鼠／觸控板）→ 維持原本的自動聚焦。看的是裝置的輸入方式，不是視窗寬度，所以電腦把視窗拉窄也照樣自動聚焦。 */
 window.snsAutoFocusOK=()=>{try{return !matchMedia('(hover: none) and (pointer: coarse)').matches}catch(e){return true}};
 /* ---- 共用「新增資料夾」元件（左側資料夾區、資料夾管理共用） ---- */
-const MKF=(()=>{const el=$('#mkf');let par='',q='',open3=new Set(),done=null,fb=null;
+const MKF=(()=>{const el=$('#mkf');let par='',q='',open3=new Set(),done=null,fb=null,chainLast='';
  const draw=()=>{const all=fp(),f=FS.filter(all,q);$('#mkp').innerHTML='放在：<b>'+(par?esc(par.replace(/\//g,' → ')):'最上層')+'</b>';
   const top='<div class="pr"><span class="tg2"></span><button type="button" class="pk'+(par===''?' on':'')+'" data-mp="" role="option" aria-selected="'+(par==='')+'"><span>'+(par===''?'◉':'○')+'</span><span>🏠 最上層（不放在任何資料夾裡）</span></button></div>';
   if(f&&!f.hit.size){$('#mkt').innerHTML=top+'<span class="fqe">找不到名稱包含「'+esc(q.trim())+'」的資料夾</span>';return}
   $('#mkt').innerHTML=top+FS.rows(all,f,p=>open3.has(p)).map(r=>{const on=par===r.p;return '<div class="pr'+(r.anc?' anc':'')+'" style="padding-left:'+r.depth*16+'px"><span class="tg2"'+(r.kids&&!f?' data-o3="'+esc(r.p)+'" role="button"':'')+'>'+(r.kids?'<svg class="tri2'+(r.open?' o':'')+'" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 4 16 10 5.5 16z"/></svg>':'')+'</span><button type="button" class="pk'+(on?' on':'')+'" data-mp="'+esc(r.p)+'" role="option" aria-selected="'+on+'"><span>'+(on?'◉':'○')+'</span><span>📁 '+FS.label(r.p,f,!!f)+'</span></button></div>'}).join('')};
- const close=ok=>{el.classList.remove('o');$('#mkn').value='';$('#mkq').value='';q='';$('#mkm').textContent='';par='';done=null;try{fb&&document.contains(fb)&&fb.focus()}catch(e){}fb=null};
- const openF=o=>{o=o||{};fb=document.activeElement;par=o.parent&&fp().includes(o.parent)?o.parent:'';q='';done=o.onDone||null;$('#mkq').value='';$('#mkn').value='';$('#mkm').textContent='';const all=fp();open3=new Set();if(all.length<=15)all.forEach(p=>open3.add(p));else{const s=par.split('/');for(let i=1;i<=s.length;i++)open3.add(s.slice(0,i).join('/'))}draw();el.classList.add('o');if(snsAutoFocusOK())setTimeout(()=>{try{$('#mkn').focus()}catch(e){}},0)};
- $('#mkt').addEventListener('click',e=>{const t=e.target.closest('[data-o3]');if(t){const p=t.dataset.o3;open3.has(p)?open3.delete(p):open3.add(p);draw();return}const b=e.target.closest('[data-mp]');if(b){par=b.dataset.mp;$('#mkm').textContent='';draw()}});
+ const close=ok=>{el.classList.remove('o');$('#mkn').value='';$('#mkq').value='';q='';$('#mkm').textContent='';par='';done=null;chainLast='';try{fb&&document.contains(fb)&&fb.focus()}catch(e){}fb=null};
+ const openF=o=>{o=o||{};fb=document.activeElement;par=o.parent&&fp().includes(o.parent)?o.parent:'';q='';chainLast='';done=o.onDone||null;$('#mkq').value='';$('#mkn').value='';$('#mkm').textContent='';const all=fp();open3=new Set();if(all.length<=15)all.forEach(p=>open3.add(p));else{const s=par.split('/');for(let i=1;i<=s.length;i++)open3.add(s.slice(0,i).join('/'))}draw();el.classList.add('o');if(snsAutoFocusOK())setTimeout(()=>{try{$('#mkn').focus()}catch(e){}},0)};
+ $('#mkt').addEventListener('click',e=>{const t=e.target.closest('[data-o3]');if(t){const p=t.dataset.o3;open3.has(p)?open3.delete(p):open3.add(p);draw();return}const b=e.target.closest('[data-mp]');if(b){const nextParent=b.dataset.mp;if(chainLast&&nextParent!==chainLast)chainLast='';par=nextParent;$('#mkm').textContent='';draw()}});
  $('#mkq').oninput=()=>{q=$('#mkq').value;draw()};$('#mkqx').onclick=()=>{$('#mkq').value='';q='';draw();$('#mkq').focus()};
  $('#mkq').onkeydown=e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape'&&$('#mkq').value){e.stopPropagation();$('#mkqx').click()}};
  $('#mkn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#mko').click()}};
@@ -3057,16 +3057,16 @@ const MKF=(()=>{const el=$('#mkf');let par='',q='',open3=new Set(),done=null,fb=
   const createBtn=$('#mko'),againBtn=$('#mka'),cancelBtn=$('#mkc');
   createBtn.disabled=true;againBtn.disabled=true;cancelBtn.disabled=true;$('#mkm').textContent='建立中…';
   try{
-   const r=await mk(par,n),cb=done,path=r.replace(/\//g,' → ');
+   const r=await mk(par,n),cb=done,path=r.replace(/\//g,' → '),previousPath=chainLast;
    if(keepOpen){
-    // 「再建一個」成功後，將新資料夾設為下一個上層；清除搜尋以確保新位置在樹狀清單中可見。
-    par=r;q='';$('#mkq').value='';const parts=r.split('/');
+    // 「再建一個」成功後，將新資料夾設為下一個上層；同時記錄連續建立鏈，供收藏表單只選取最終子資料夾。
+    chainLast=r;par=r;q='';$('#mkq').value='';const parts=r.split('/');
     for(let i=1;i<=parts.length;i++)open3.add(parts.slice(0,i).join('/'));
     $('#mkn').value='';draw();$('#mkm').textContent='已建立：'+path+'；下一個資料夾將放在這裡';
-    try{cb&&cb(r)}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}
+    try{cb&&cb(r,{previousPath,keepOpen:true})}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}
     if(snsAutoFocusOK())setTimeout(()=>{try{$('#mkn').focus()}catch(e){}},0);
    }else{
-    close(true);try{cb&&cb(r)}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}note2('已建立資料夾：'+path);
+    close(true);try{cb&&cb(r,{previousPath,keepOpen:false})}catch(e){console.error('資料夾建立後的畫面更新失敗',e)}note2('已建立資料夾：'+path);
    }
   }catch(x){$('#mkm').textContent='建立失敗：'+(x.message||x.code||'')}
   finally{createBtn.disabled=false;againBtn.disabled=false;cancelBtn.disabled=false}
@@ -3081,7 +3081,7 @@ const CAT=(()=>{const el=$('#catm');let fb=null;
  const openC=()=>{fb=document.activeElement;$('#catmsg').textContent='';pkDraw();el.classList.add('o');if(snsAutoFocusOK())setTimeout(()=>{try{$('#csq').focus()}catch(e){}},0)};
  const close=()=>{el.classList.remove('o');$('#csq').value='';csq='';pkDraw();try{fb&&document.contains(fb)&&fb.focus()}catch(e){}fb=null};
  $('#cmb').onclick=openC;$('#catok').onclick=close;$('#catx').onclick=close;el.addEventListener('mousedown',e=>{if(e.target===el)close()});
- $('#catn').onclick=()=>MKF.open({parent:'',onDone:p=>{const a=pkSel();if(!a.includes(p))a.push(p);rcfTouch([p]);$('#c').value=a.join(', ');const s=p.split('/');for(let i=1;i<s.length;i++)open2.add(s.slice(0,i).join('/'));pkDraw();drawTg();$('#catmsg').textContent='已建立並選取：'+p.replace(/\//g,' → ')}});
+ $('#catn').onclick=()=>MKF.open({parent:'',onDone:(p,ctx)=>{const a=pkSel(),previous=ctx&&ctx.previousPath;/* 只有沿用自動帶入的上一層才延續同一條建立鏈；手動改選其他上層後，原先選取保留。 */if(previous&&p.startsWith(previous+'/')){const i=a.indexOf(previous);if(i>=0)a.splice(i,1)}if(!a.includes(p))a.push(p);rcfTouch([p]);$('#c').value=a.join(', ');const s=p.split('/');for(let i=1;i<s.length;i++)open2.add(s.slice(0,i).join('/'));pkDraw();drawTg();$('#catmsg').textContent='已建立並選取：'+p.replace(/\//g,' → ')}});
  el.addEventListener('click',e=>{const r=e.target.closest('[data-rk]'),x=e.target.closest('[data-ck]');if(!r&&!x)return;const a=pkSel();if(r){const k=r.dataset.rk;if(!a.includes(k)){a.push(k);rcfTouch([k])}}else{const k=x.dataset.ck;a.splice(a.indexOf(k),1)}$('#c').value=a.join(', ');pkDraw();drawTg()});
  return{open:openC,close,isOpen:()=>el.classList.contains('o')}})();
 /* Esc：新視窗依層級關閉（建立資料夾 → 資料夾管理） */
