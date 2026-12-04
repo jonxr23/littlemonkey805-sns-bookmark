@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="3.4.31">
-<meta name="app-build" content="2026-12-02 23:28">
+<meta name="app-version" content="3.4.33">
+<meta name="app-build" content="2026-12-05 04:48">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNS文章收藏夾｜SNS Bookmark</title>
 <meta name="application-name" content="SNS文章收藏夾">
@@ -1555,6 +1555,66 @@ button.mpo .mpic{width:calc(20px*var(--ui));height:calc(20px*var(--ui))}
 </style>
 <style id="v3427">/* V3.4.27：「不回顧」右邊加「不需下載」；窄螢幕自動換到下一行 */
 .nrdl{display:flex;flex-wrap:wrap;column-gap:calc(24px*var(--ui));row-gap:calc(6px*var(--ui))}</style>
+
+<style id="v3432-folder-navigation">
+.fc.fcn{appearance:none;-webkit-appearance:none;display:inline-block;border:0;background:transparent;padding:0;margin:0 calc(8px*var(--ui)) calc(2px*var(--ui)) 0;color:var(--mut);font:inherit;font-size:calc(12px*var(--ui));line-height:inherit;text-align:left;cursor:pointer;vertical-align:baseline;border-radius:calc(4px*var(--ui))}
+.fc.fcn:hover{text-decoration:underline;color:var(--acc-ink)}
+.fc.fcn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fmvbox{width:min(92vw,calc(560px*var(--ui)));max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.fmvlist{display:flex;flex-direction:column;gap:calc(3px*var(--ui));max-height:min(48vh,calc(420px*var(--ui)));overflow:auto;border:1px solid var(--bd);border-radius:var(--r);padding:calc(6px*var(--ui));background:var(--card)}
+.fmvlist button{width:100%;text-align:left;display:flex;align-items:center;gap:calc(6px*var(--ui));border:1px solid transparent;border-radius:calc(7px*var(--ui));padding:calc(7px*var(--ui)) calc(9px*var(--ui));background:transparent;color:var(--fg);font-size:calc(13px*var(--ui));min-width:0}
+.fmvlist button:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.fmvlist button.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 38%,var(--bd));color:var(--acc-ink);font-weight:700}
+.fmvlist button .fmvl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fmvlist .fmv-empty{padding:calc(10px*var(--ui));color:var(--mut);font-size:calc(13px*var(--ui))}
+@media(max-width:560px){.fmvbox{width:calc(100vw - 24px)}.fmvlist{max-height:48vh}.fmvlist button{padding:calc(10px*var(--ui)) calc(9px*var(--ui))}}
+</style>
+<style id="v3433-x-media-picker">
+/* V3.4.33：貼上 X／YouTube 網址時的圖片封面擷取與選圖視窗 */
+#xmi{z-index:calc(var(--z-top,27) + 2);padding:calc(12px*var(--ui));}
+#xmi .xmi-box{width:min(100%,calc(760px*var(--ui)));max-height:calc(100vh - calc(24px*var(--ui)));display:flex;flex-direction:column;gap:calc(10px*var(--ui));padding:calc(14px*var(--ui));}
+#xmi .xmi-head{display:flex;align-items:center;justify-content:space-between;gap:calc(10px*var(--ui));padding:calc(10px*var(--ui)) calc(12px*var(--ui));margin:calc(-14px*var(--ui)) calc(-14px*var(--ui)) 0;background:var(--acc);color:var(--on);border-radius:var(--r) var(--r) 0 0;}
+#xmi .xmi-head b{font-size:calc(17px*var(--ui));}
+#xmi .xmi-head button{flex:none;border:0;border-radius:50%;width:calc(34px*var(--ui));height:calc(34px*var(--ui));padding:0;background:var(--card);color:var(--fg);font-size:calc(19px*var(--ui));}
+#xmi .xmi-sub{display:flex;align-items:center;justify-content:space-between;gap:calc(8px*var(--ui));font-size:calc(12.5px*var(--ui));color:var(--mut);}
+#xmi .xmi-all{flex:none;display:inline-flex;align-items:center;gap:calc(6px*var(--ui));padding:calc(6px*var(--ui)) calc(11px*var(--ui));border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--fg);font-size:calc(12.5px*var(--ui));white-space:nowrap;}
+#xmi .xmi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(9px*var(--ui));min-height:0;max-height:min(58vh,calc(520px*var(--ui)));overflow:auto;overscroll-behavior:contain;padding:calc(2px*var(--ui)) calc(2px*var(--ui)) calc(5px*var(--ui));}
+#xmi .xmi-item{position:relative;display:flex;flex-direction:column;gap:calc(5px*var(--ui));min-width:0;padding:calc(5px*var(--ui));border:1px solid var(--bd);border-radius:calc(11px*var(--ui));background:var(--card);color:var(--fg);text-align:left;cursor:pointer;}
+#xmi .xmi-item:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--bd));}
+#xmi .xmi-item.on{border:calc(2px*var(--ui)) solid var(--acc);padding:calc(4px*var(--ui));box-shadow:0 0 0 calc(1px*var(--ui)) color-mix(in srgb,var(--acc) 15%,transparent);}
+#xmi .xmi-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+#xmi .xmi-thumb{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:calc(7px*var(--ui));background:var(--bd);}
+#xmi .xmi-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
+#xmi .xmi-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(42px*var(--ui));height:calc(42px*var(--ui));display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 5px rgba(0,0,0,.16);color:#76515f;pointer-events:none;}
+#xmi .xmi-play svg{width:48%;height:48%;display:block;margin-left:3px;}
+#xmi .xmi-check{position:absolute;right:calc(5px*var(--ui));top:calc(5px*var(--ui));width:calc(25px*var(--ui));height:calc(25px*var(--ui));display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--acc);color:var(--on);box-shadow:0 1px 4px rgba(0,0,0,.18);}
+#xmi .xmi-check svg{width:70%;height:70%;}
+#xmi .xmi-check[hidden]{display:none!important;}
+#xmi .xmi-head button:focus-visible{outline:2px solid color-mix(in srgb,var(--acc) 70%,var(--fg));outline-offset:2px;}
+#xmi .xmi-meta{display:flex;align-items:center;justify-content:space-between;gap:calc(4px*var(--ui));min-width:0;font-size:calc(12px*var(--ui));}
+#xmi .xmi-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}
+#xmi .xmi-kind{flex:none;color:var(--mut);font-size:calc(10.5px*var(--ui));}
+#xmi .xmi-item.dup{opacity:.58;cursor:not-allowed;}
+#xmi .xmi-dup{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,25,25,.34);color:#fff;font-size:calc(12px*var(--ui));font-weight:700;text-shadow:0 1px 3px #333;border-radius:calc(7px*var(--ui));}
+#xmi .xmi-foot{display:flex;align-items:center;justify-content:space-between;gap:calc(10px*var(--ui));padding-top:calc(10px*var(--ui));border-top:1px solid var(--bd);}
+#xmi .xmi-count{min-width:0;color:var(--mut);font-size:calc(12px*var(--ui));line-height:1.45;}
+#xmi .xmi-actions{display:flex;align-items:center;gap:calc(7px*var(--ui));flex:none;}
+#xmi .xmi-actions button{min-width:calc(78px*var(--ui));}
+#xmi #xmi-add:disabled{opacity:.45;cursor:not-allowed;}
+@media(max-width:560px){
+ #xmi{padding:calc(10px*var(--ui));}
+ #xmi .xmi-box{width:100%;max-width:none;max-height:calc(100dvh - calc(20px*var(--ui)));padding:calc(11px*var(--ui));gap:calc(8px*var(--ui));}
+ #xmi .xmi-head{margin:calc(-11px*var(--ui)) calc(-11px*var(--ui)) 0;padding:calc(10px*var(--ui)) calc(11px*var(--ui));}
+ #xmi .xmi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px*var(--ui));max-height:min(62vh,calc(620px*var(--ui)));}
+ #xmi .xmi-item{padding:calc(5px*var(--ui));}
+ #xmi .xmi-item.on{padding:calc(4px*var(--ui));}
+ #xmi .xmi-foot{align-items:center;}
+ #xmi .xmi-count{font-size:calc(11.5px*var(--ui));}
+ #xmi .xmi-actions{gap:calc(5px*var(--ui));}
+ #xmi .xmi-actions button{min-width:calc(65px*var(--ui));padding-left:calc(10px*var(--ui));padding-right:calc(10px*var(--ui));}
+}
+</style>
+
 </head>
 <body>
 <div id="iqw" style="display:none;position:sticky;top:0;z-index:29;background:#ffe9c7;color:#8a4b00;font-weight:600;font-size:calc(13px*var(--ui));text-align:center;padding:calc(6px*var(--ui)) calc(12px*var(--ui));border-bottom:1px solid #e6c27a"></div>
@@ -1583,6 +1643,14 @@ button.mpo .mpic{width:calc(20px*var(--ui));height:calc(20px*var(--ui))}
 <div id="dlgh2" class="lgs" role="note" hidden><svg class="lgi lgi-s" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.3" r="1.1" fill="currentColor"/></svg><span>尚未登入 Google，無法儲存收藏。</span></div>
 <div class="row"><button id="del">刪除</button><button id="cx">取消</button><button class="pri" id="sv">儲存</button></div>
 </div></div>
+<div id="xmi" class="ov" role="dialog" aria-modal="true" aria-labelledby="xmi-title" style="z-index:calc(var(--z-top,27) + 2)">
+ <div class="box xmi-box">
+  <div class="xmi-head"><b id="xmi-title">選要加入的圖片</b><button type="button" id="xmi-close" aria-label="關閉選圖視窗" title="關閉">✕</button></div>
+  <div class="xmi-sub"><span id="xmi-sub">勾選要加入的圖片或影片封面</span><button type="button" class="xmi-all" id="xmi-all">全選</button></div>
+  <div class="xmi-grid" id="xmi-grid" aria-label="可加入的圖片"></div>
+  <div class="xmi-foot"><div class="xmi-count" id="xmi-count" aria-live="polite">已選取 0 張</div><div class="xmi-actions"><button type="button" id="xmi-cancel">取消</button><button type="button" class="pri" id="xmi-add" disabled>加入（0）</button></div></div>
+ </div>
+</div>
 <div id="mpman" class="ov" role="dialog" aria-modal="true" aria-labelledby="mpmanh" style="z-index:var(--z-top,27)"><div class="box mpmbox"><div class="row mh"><b id="mpmanh">管理 Google Maps 地點</b><button type="button" id="mpmanx" title="關閉" aria-label="關閉">✕</button></div><div class="mb" id="mpmanbody"><div id="mpmanlist"></div><div id="mpmanedit" hidden><label for="mpmanname">地點名稱</label><input id="mpmanname" type="text" maxlength="80" autocomplete="off" placeholder="例如：ICONSIAM古法泰奶"><label for="mpmanurl">Google Maps 分享網址</label><input id="mpmanurl" type="url" inputmode="url" autocomplete="off" placeholder="貼上 Google Maps 分享網址"><div id="mpmanerr" class="uerr" role="alert" aria-live="assertive" hidden></div></div></div><div class="mf"><button type="button" id="mpmanadd">＋新增地點</button><span id="mpmaneditactions" hidden><button type="button" id="mpmancancel">取消</button> <button type="button" class="pri" id="mpmansave">加入地點</button></span><button type="button" class="pri" id="mpmandone">完成</button></div></div></div>
 <div id="mpchoose" class="ov" role="dialog" aria-modal="true" aria-labelledby="mpchooset" style="z-index:calc(var(--z-top,27) + 1)"><div class="box mpchoosebox"><div class="row mh"><b id="mpchooset">收藏地點</b><button type="button" id="mpchoosex" title="關閉" aria-label="關閉">✕</button></div><div class="mb" id="mpchoosebody"></div></div></div>
 <div id="nd" style="display:none;position:fixed;inset:0;background:#0008;z-index:var(--z-sheet,23);align-items:center;justify-content:center;padding:calc(12px*var(--ui))"><div class="box" role="dialog" aria-modal="true" aria-labelledby="ndh"><div class="mh ndhd"><div id="ndh" class="ndh">編輯標題與備註</div><div id="nl" class="ndu"></div></div><label for="nt">標題</label><input id="nt" type="text"><label for="ntx">備註／貼文內容</label><textarea id="ntx"></textarea><div class="row"><button id="nx">取消</button><button class="pri" id="ns">儲存</button></div></div></div>
@@ -1925,7 +1993,7 @@ else if (typeof self !== 'undefined' && typeof document === 'undefined' && typeo
 </script>
 <script>
 const $=s=>document.querySelector(s);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const q=s=>document.querySelector(s),on=s=>{const x=q(s);return !!x&&x.style.display!=='none'};let h=1;if(q('#mpchoose')&&q('#mpchoose').classList.contains('o'))q('#mpchoosex').click();else if(q('#mpman')&&q('#mpman').classList.contains('o')){if(!q('#mpmanedit').hidden)q('#mpmancancel').click();else q('#mpmandone').click()}else if(on('#fbm'))q('#fbx').click();else if(on('#nd'))q('#nx').click();else if(on('#np'))q('#nq').click();else if(on('#bkp'))q('#bkx').click();else if(on('#pfm'))q('#pfx').click();else if(on('#gpm'))q('#gpx').click();else if(on('#bm'))q('#bmx').click();else if(on('#rn2'))q('#rx2').click();else if(q('#dlg')&&q('#dlg').classList.contains('o'))q('#cx').click();else if(on('#rn'))q('#rx').click();else if(on('#fadd'))q('#fa').click();else h=0;if(h){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const q=s=>document.querySelector(s),on=s=>{const x=q(s);return !!x&&x.style.display!=='none'};let h=1;if(q('#xmi')&&q('#xmi').classList.contains('o'))q('#xmi-close').click();else if(q('#mpchoose')&&q('#mpchoose').classList.contains('o'))q('#mpchoosex').click();else if(q('#mpman')&&q('#mpman').classList.contains('o')){if(!q('#mpmanedit').hidden)q('#mpmancancel').click();else q('#mpmandone').click()}else if(on('#fbm'))q('#fbx').click();else if(on('#nd'))q('#nx').click();else if(on('#np'))q('#nq').click();else if(on('#bkp'))q('#bkx').click();else if(on('#pfm'))q('#pfx').click();else if(on('#gpm'))q('#gpx').click();else if(on('#bm'))q('#bmx').click();else if(on('#rn2'))q('#rx2').click();else if(q('#dlg')&&q('#dlg').classList.contains('o'))q('#cx').click();else if(on('#rn'))q('#rx').click();else if(on('#fadd'))q('#fa').click();else h=0;if(h){e.preventDefault();e.stopPropagation()}},true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const PF=[[/instagram\.com/,'IG'],[/threads\.(net|com)/,'Threads'],[/(^|\.)(x|twitter)\.com$/,'X'],[/youtube\.com|youtu\.be/,'YouTube']];
@@ -2010,7 +2078,7 @@ function render(){isDue.c=0;tagScopeSync();posts.sort((a,b)=>{const pb=sortBy===
  const due=getDue();const _unused=(()=>{const y=today.slice(0,4),md=today.slice(5),r=[];posts.forEach(p=>{if(p.due){if(nset.c&&p.due<=today&&!p.read)r.push(p);return}const t=new Date(p.t||0).toLocaleDateString('sv-SE');if(nset.t&&t.slice(5)===md&&t.slice(0,4)<y)r.push({...p,why:'收藏 '+(y-t.slice(0,4))+' 週年'});else if(nset.p&&p.pub&&p.pub.slice(5)===md&&p.pub.slice(0,4)<y)r.push({...p,why:'發布 '+(y-p.pub.slice(0,4))+' 週年'})});return r})();
  $('#due').innerHTML=due.length?dueHTML(due):'';
  $('#ls').className=view==='cards'?'cards':'list';
- const cardH=(p=>`<article class="card${bmode&&bsel.has(p.id)?' sel':''}${bmode?'':' cl'}" data-cid="${p.id}"${bmode?'':' tabindex="0"'}><div class="th${mosaic(p,view==="time"?"time":view)?' thm':''}" style="${hasImg(p)?'':'background:'+(PC[p.platform]||PC[Object.keys(pren).find(k=>pren[k]===p.platform)]||'hsl('+thue(p.platform)+' 45% 40%)')+';color:#fff'}">${mosaic(p,view==="time"?"time":view)||(hasImg(p)?thumbImg(p,1):`<span style="text-align:center;padding:6px;overflow-wrap:anywhere"><b>${esc(p.platform)}</b>${(inferLabel(p.url)||{}).show?`<br><small>${esc(inferLabel(p.url).show)}</small>`:''}</span>`)}</div><div class="bd"><div class="meta">${esc(p.platform)}${p.acct?' · <a href="#" data-ac="'+esc(p.acct)+'">'+esc(p.acct)+'</a>':''}${dates(p)?' · '+dates(p):''}${p.read?' · 已讀':''}${imgN(p)>1?' · '+imgN(p)+' 張':''}${(view==='list'||view==='time')&&MAPS.has(p)?MAPS.a(p,'mpi mpmt'):''}</div><div class="note">${esc(ttl(p))}${p.url?'':BADP}</div>${p.text?`<div class="snip">${esc(String(p.text).slice(0,90))}</div>`:''}<div class="tg">${(p.cats||[]).map(c=>`<span class="fc">📁 ${esc(c.replace(/\//g,' → '))}</span>`).join('　')}${(p.cats||[]).length&&(p.tags||[]).length?'　':''}${(p.tags||[]).map(t=>`<span class="tp" style="--h:${thue(t)}">${esc(t)}</span>`).join('')}</div><div class="act">${/^https?:/.test(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener">開啟原文</a>`:''}<button data-r="${p.id}">${p.read?'標為未讀':'標為已讀'}</button><button data-sr="${p.id}"${p.star?' class="st-on"':''}>${p.star?'★':'☆'}</button>${gdot(p)}${p.noDl?`<button data-gt="${p.id}" class="got-on nodl" title="這一篇不需下載；點一下取消（變回還沒下載）">不需下載</button>`:`<button data-gt="${p.id}"${p.got?' class="got-on"':''}>已下載</button>`}<button data-nt="${p.id}">編輯文字</button><span class="ed2">${(view==='cards'||view==='wall'||view==='board')&&MAPS.has(p)?MAPS.a(p,'mpi'):(view==='list'||view==='time')&&MAPS.has(p)?MAPS.a(p,'mpi mped'):''}<button data-dl="${p.id}">刪除</button><button data-e="${p.id}">編輯</button></span></div></div></article>`);
+ const cardH=(p=>`<article class="card${bmode&&bsel.has(p.id)?' sel':''}${bmode?'':' cl'}" data-cid="${p.id}"${bmode?'':' tabindex="0"'}><div class="th${mosaic(p,view==="time"?"time":view)?' thm':''}" style="${hasImg(p)?'':'background:'+(PC[p.platform]||PC[Object.keys(pren).find(k=>pren[k]===p.platform)]||'hsl('+thue(p.platform)+' 45% 40%)')+';color:#fff'}">${mosaic(p,view==="time"?"time":view)||(hasImg(p)?thumbImg(p,1):`<span style="text-align:center;padding:6px;overflow-wrap:anywhere"><b>${esc(p.platform)}</b>${(inferLabel(p.url)||{}).show?`<br><small>${esc(inferLabel(p.url).show)}</small>`:''}</span>`)}</div><div class="bd"><div class="meta">${esc(p.platform)}${p.acct?' · <a href="#" data-ac="'+esc(p.acct)+'">'+esc(p.acct)+'</a>':''}${dates(p)?' · '+dates(p):''}${p.read?' · 已讀':''}${imgN(p)>1?' · '+imgN(p)+' 張':''}${(view==='list'||view==='time')&&MAPS.has(p)?MAPS.a(p,'mpi mpmt'):''}</div><div class="note">${esc(ttl(p))}${p.url?'':BADP}</div>${p.text?`<div class="snip">${esc(String(p.text).slice(0,90))}</div>`:''}<div class="tg">${(p.cats||[]).map(c=>`<button type="button" class="fc fcn" data-fnav="${esc(c)}" title="前往資料夾：${esc(c.replace(/\//g,' → '))}">📁 ${esc(c.replace(/\//g,' → '))}</button>`).join('　')}${(p.cats||[]).length&&(p.tags||[]).length?'　':''}${(p.tags||[]).map(t=>`<span class="tp" style="--h:${thue(t)}">${esc(t)}</span>`).join('')}</div><div class="act">${/^https?:/.test(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener">開啟原文</a>`:''}<button data-r="${p.id}">${p.read?'標為未讀':'標為已讀'}</button><button data-sr="${p.id}"${p.star?' class="st-on"':''}>${p.star?'★':'☆'}</button>${gdot(p)}${p.noDl?`<button data-gt="${p.id}" class="got-on nodl" title="這一篇不需下載；點一下取消（變回還沒下載）">不需下載</button>`:`<button data-gt="${p.id}"${p.got?' class="got-on"':''}>已下載</button>`}<button data-nt="${p.id}">編輯文字</button><span class="ed2">${(view==='cards'||view==='wall'||view==='board')&&MAPS.has(p)?MAPS.a(p,'mpi'):(view==='list'||view==='time')&&MAPS.has(p)?MAPS.a(p,'mpi mped'):''}<button data-dl="${p.id}">刪除</button><button data-e="${p.id}">編輯</button></span></div></div></article>`);
 const dkey=p=>sortBy==='pub'?(p.pub||''):new Date(p.t||0).toLocaleDateString('sv-SE');
 let out='<p style="color:var(--mut)">還沒有符合的收藏。</p>',cls='cards';
 if(shown.length){
@@ -2023,9 +2091,10 @@ else{cls=view==='list'?'list':view==='wall'?'wall':'cards';out=shown.map(cardH).
 $('#ls').className=cls;$('#ls').innerHTML=out;window.gHyd&&gHyd();lastShown=shown.map(p=>p.id);$('#bb').style.display=bmode?'flex':'none';$('#bn').textContent='已選 '+bsel.size+' 張（直接點卡片就能選取）';$('#bmb').className='chip'+(bmode?' on':'');pvSync();typeof BDB!=='undefined'&&setTimeout(BDB.upd,0);
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-a],[data-c],[data-t],[data-u],[data-r],[data-e],[data-o],[data-f],[data-k],[data-n],[data-g],[data-z],[data-nt],[data-gt],[data-sr],[data-dl],[data-dq],[data-sf],[data-ac],[data-gp],[data-gf],[data-gm],[data-bs],[data-nf],[data-do],[data-ndl],[data-gl]');if(!b)return;
+ const b=e.target.closest('[data-fnav],[data-a],[data-c],[data-t],[data-u],[data-r],[data-e],[data-o],[data-f],[data-k],[data-n],[data-g],[data-z],[data-nt],[data-gt],[data-sr],[data-dl],[data-dq],[data-sf],[data-ac],[data-gp],[data-gf],[data-gm],[data-bs],[data-nf],[data-do],[data-ndl],[data-gl]');if(!b)return;
  const d=b.dataset;
- if('a'in d||'z'in d){noFolder=false;gSel='';dueRow='';dueOnly=starOnly=gotOnly=false;sel={c:'',t:[],u:false};plSel='';$('#sdp').value='';$('#q').value='';$('#df').value=$('#dt').value=''}
+ if('fnav'in d){e.preventDefault();e.stopPropagation();navigateFolder(d.fnav);return}
+ else if('a'in d||'z'in d){noFolder=false;gSel='';dueRow='';dueOnly=starOnly=gotOnly=false;sel={c:'',t:[],u:false};plSel='';$('#sdp').value='';$('#q').value='';$('#df').value=$('#dt').value=''}
  else if('c'in d){noFolder=false;/* V3.2.2 修正：只改資料夾，保留標籤、未讀等其他篩選（不同篩選交集） */sel={...sel,c:sel.c===d.c?'':d.c};if(sel.c&&!fq)open.add(sel.c)}
  else if('o'in d){open.has(d.o)?open.delete(d.o):open.add(d.o)}
  else if('n'in d){renaming=d.n;$('#rv').value=d.n.split('/').pop();$('#rn').style.display='';$('#rh').textContent='重新命名：'+d.n.replace(/\//g,' → ');$('#rv').focus();return}
@@ -2451,7 +2520,7 @@ const pvHTML=p=>{const gL=gOf(p).map(id=>grps.find(x=>x.id===id)).filter(Boolean
  +(p.share?row('分享原文','<span class="pvsh">'+esc(p.share)+'</span>'):'')
  +row('原始網址',/^https?:\/\//.test(p.url||'')?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.url)+'</a>':(p.url?esc(p.url):none))
  +(MAPS.has(p)?row('地點',MAPS.a(p,'mpo','開啟 Google Maps')):'')/* V3.4.26 */
- +row('資料夾',(p.cats||[]).length?p.cats.map(c=>'<span class="fc">📁 '+esc(c.replace(/\//g,' → '))+'</span>').join(''):'<span class="pvn">📂 無資料夾</span>')
+ +row('資料夾',(p.cats||[]).length?p.cats.map(c=>'<button type="button" class="fc fcn" data-fnav="'+esc(c)+'" title="前往資料夾：'+esc(c.replace(/\//g,' → '))+'">📁 '+esc(c.replace(/\//g,' → '))+'</button>').join(''):'<span class="pvn">📂 無資料夾</span>')
  +row('標籤',(p.tags||[]).length?p.tags.map(x=>'<span class="tp" style="--h:'+thue(x)+'">'+esc(x)+'</span>').join(''):none)
  +row('分組',gL.length?gL.map(g=>'<span class="pvg"><span class="gd" style="background:'+esc(g.color)+'"></span>'+esc(g.name)+'</span>').join(''):'<span class="pvn">未分組</span>')
  +row('星號',p.star?'★ 已加星號':'<span class="pvn">☆ 沒有星號</span>')
@@ -2498,7 +2567,7 @@ let fq='';
 function sbTree(paths){if(!paths.length)return '<span style="color:var(--mut);font-size:calc(13px*var(--ui))">還沒有資料夾，按上面的「＋新增」建立第一個。</span>';const f=FS.filter(paths,fq);if(f&&!f.hit.size)return '<span class="fqe">找不到名稱包含「'+esc(fq.trim())+'」的資料夾</span>';
  const cnt=p=>posts.filter(x=>(x.cats||[]).some(c=>under(c,p))).length;
  const dOn=sortS.f.m==='custom'&&!f;
- return FS.rows(paths,f,p=>open.has(p)).map(r=>{const nmx=esc(r.p.split('/').pop());return '<div class="tn'+(r.anc?' anc':'')+(dOn?' dz':'')+'" data-fp="'+esc(r.p)+'" style="--dp:'+r.depth+'"><span'+(r.kids&&!f?' data-o="'+esc(r.p)+'" role="button" aria-expanded="'+r.open+'" aria-label="'+(r.open?'收合':'展開')+'「'+nmx+'」"':'')+'>'+(r.kids?'<svg class="tri'+(r.open?' o':'')+'" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 4 16 10 5.5 16z"/></svg>':'')+'</span><button class="chip '+(sel.c===r.p?'on':'')+'" data-c="'+esc(r.p)+'" title="'+esc(r.p.replace(/\//g,' → '))+'"><i class="fic">📁 </i><i class="fnm">'+r.label+'</i><small class="fct" style="opacity:.65"> '+cnt(r.p)+'</small></button><button type="button" class="ed fmn" data-fm="'+esc(r.p)+'" aria-haspopup="menu" aria-expanded="false" title="編輯／刪除" aria-label="「'+nmx+'」的更多操作">⋮</button></div>'}).join('')}
+ return FS.rows(paths,f,p=>open.has(p)).map(r=>{const nmx=esc(r.p.split('/').pop());return '<div class="tn'+(r.anc?' anc':'')+(dOn?' dz':'')+'" data-fp="'+esc(r.p)+'" style="--dp:'+r.depth+'"><span'+(r.kids&&!f?' data-o="'+esc(r.p)+'" role="button" aria-expanded="'+r.open+'" aria-label="'+(r.open?'收合':'展開')+'「'+nmx+'」"':'')+'>'+(r.kids?'<svg class="tri'+(r.open?' o':'')+'" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 4 16 10 5.5 16z"/></svg>':'')+'</span><button class="chip '+(sel.c===r.p?'on':'')+'" data-c="'+esc(r.p)+'" title="'+esc(r.p.replace(/\//g,' → '))+'"><i class="fic">📁 </i><i class="fnm">'+r.label+'</i><small class="fct" style="opacity:.65"> '+cnt(r.p)+'</small></button><button type="button" class="ed fmn" data-fm="'+esc(r.p)+'" aria-haspopup="menu" aria-expanded="false" title="編輯／移動／刪除" aria-label="「'+nmx+'」的更多操作">⋮</button></div>'}).join('')}
 /* V3.2.6：資料夾清單水平捲動——量出「被省略的列完全展開還差多少寬度」（--ex），捲動時把捲動距離交給 CSS（--sx） */
 const tlFit=(()=>{let q=0;const tl=$('#tl');if(!tl)return()=>{};
  const sync=()=>{tl.style.setProperty('--sx',tl.scrollLeft+'px')};
@@ -2512,6 +2581,20 @@ const tlFit=(()=>{let q=0;const tl=$('#tl');if(!tl)return()=>{};
  return soon})();
 window.snsTlFit=tlFit;
 const drawSb=()=>{window.snsFpop&&snsFpop.close();$('#tl').innerHTML=sbTree(fOrd(fp()));srtDraw()};
+/* V3.4.32：從卡片或收藏明細的資料夾路徑直接導航；先清除其他篩選，再展開祖先並選取精確資料夾。 */
+function navigateFolder(path){
+ path=nm(String(path||'').trim());if(!path||!fp().includes(path)){note2('這個資料夾目前不存在，可能已被移動或刪除');return}
+ try{window.snsTagm&&window.snsTagm.close()}catch(e){}
+ /* 從收藏明細導覽時先關閉明細；導航到資料夾時結束批次選取，避免舊選取狀態干擾完整內容。 */
+ try{if(pvEl&&pvEl.classList.contains('o'))pvClose()}catch(e){}
+ bmode=false;bsel.clear();
+ noFolder=false;gSel='';dueRow='';dueOnly=starOnly=gotOnly=false;sel={c:path,t:[],u:false,tm:'and'};plSel='';tagsOn=false;sbMode='f';treeOn=true;
+ $('#q').value='';$('#sdp').value='';$('#df').value='';$('#dt').value='';$('#dpre').value='';$('#dr').style.display='none';$('#tagp').style.display='none';
+ $('#fq').value='';fq='';
+ const seg=path.split('/');for(let i=1;i<seg.length;i++)open.add(seg.slice(0,i).join('/'));
+ render();
+ requestAnimationFrame(()=>{const row=[...$('#tl').querySelectorAll('.tn[data-fp]')].find(x=>x.dataset.fp===path);if(row){try{row.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}const b=row.querySelector('[data-c]');if(b)try{b.focus({preventScroll:true})}catch(e){}}});
+}
 $('#fq').oninput=()=>{fq=$('#fq').value;drawSb()};
 $('#fqx').onclick=()=>{$('#fq').value='';fq='';drawSb();$('#fq').focus()};
 $('#fq').onkeydown=e=>{if(e.key==='Escape'&&$('#fq').value){e.stopPropagation();$('#fqx').click()}};
@@ -2813,16 +2896,102 @@ const SortDlg=(()=>{const T={f:{title:'📁 調整資料夾順序',hint:'按住�
  window.addEventListener('popstate',()=>{if(popIgnore){popIgnore--;return}if(isOpen()){try{history.pushState({snsSrt:1},'')}catch(x){}mnClose();if(pkOpen())pkClose();status('請按右上角 ✕ 或右下角「保存」離開。')}});
  return{open,close,tryClose,isOpen,dirty,state:()=>D&&{k:D.k,base:D.base.slice(),cur:D.cur.slice()},pick,menu}})();
 window.snsSortDlg=SortDlg;
+/* ---- V3.4.32：整棵資料夾移動／同名遞迴合併 ----
+   同名子資料夾以完整路徑 prefix mapping 遞迴合併；收藏只更新 cats，圖片／貼文 ID 不重建。
+   所有變更先建計畫，再用單一 Sheets values:batchUpdate 提交，並回讀驗證；無法安全單次提交時整筆取消。 */
+const FolderMove=(()=>{
+ const ov=document.createElement('div');ov.id='fmov';ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fmvh');ov.style.zIndex='var(--z-top,27)';
+ ov.innerHTML='<div class="box fmvbox"><div class="row mh"><b id="fmvh">移動資料夾</b><button type="button" id="fmvx" title="關閉" aria-label="關閉">✕</button></div><div class="mb"><div id="fmvsource" style="font-size:calc(13px*var(--ui));color:var(--mut);margin-bottom:calc(8px*var(--ui))"></div><label for="fmvq">選擇新的上層資料夾</label><div class="xw fqw"><input id="fmvq" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜尋目的地資料夾"><button type="button" class="xc" id="fmvqx" title="清除搜尋" aria-label="清除搜尋">✕</button></div><div id="fmvlist" class="fmvlist" role="listbox" aria-label="目的地資料夾"></div><div id="fmvmsg" class="cmsg" role="status" aria-live="polite"></div></div><div class="mf"><button type="button" id="fmvcancel">取消</button><button type="button" class="pri" id="fmvgo">移動到這裡</button></div></div>';
+ document.body.appendChild(ov);
+ let source='',target='',fb=null,busy=false;
+ const close=()=>{if(busy)return;ov.classList.remove('o');source='';target='';$('#fmvq').value='';$('#fmvmsg').textContent='';try{fb&&document.contains(fb)&&fb.focus({preventScroll:true})}catch(e){}fb=null};
+ const available=()=>fp().filter(p=>p!==source&&!under(p,source));
+ const draw=()=>{
+  const q=$('#fmvq').value.trim(),all=available(),f=q?FS.filter(all,q):null;
+  let rows='<button type="button" role="option" data-mparent="" class="'+(target===''?'on':'')+'"><span>📁</span><span class="fmvl">最上層（無上層資料夾）</span></button>';
+  if(!q){rows+=FS.rows(all,null,()=>true).map(r=>'<button type="button" role="option" aria-selected="'+(target===r.p)+'" data-mparent="'+esc(r.p)+'" class="'+(target===r.p?'on':'')+'" style="padding-left:calc('+(10+r.depth*16)+'px*var(--ui))"><span>📁</span><span class="fmvl">'+esc(r.p.split('/').pop())+'</span></button>').join('')}
+  else if(f&&f.hit.size){rows+=FS.rows(all,f,()=>true).filter(r=>f.show.has(r.p)).map(r=>'<button type="button" role="option" aria-selected="'+(target===r.p)+'" data-mparent="'+esc(r.p)+'" class="'+(target===r.p?'on':'')+'" style="padding-left:calc('+(10+r.depth*16)+'px*var(--ui))"><span>📁</span><span class="fmvl">'+esc(r.p.replace(/\//g,' → '))+'</span></button>').join('')}
+  else rows+='<div class="fmv-empty">找不到符合的資料夾</div>';
+  $('#fmvlist').innerHTML=rows;
+ };
+ const open=path=>{if(!col){note2('請先登入 Google，並等雲端同步完成');return}if(!fp().includes(path)){note2('這個資料夾已不存在，請先同步');return}fb=document.activeElement;source=path;target=fpar(path);$('#fmvh').textContent='移動資料夾';$('#fmvsource').textContent='正在移動：'+path.replace(/\//g,' → ');$('#fmvq').value='';$('#fmvmsg').textContent='';draw();ov.classList.add('o');setTimeout(()=>{try{$('#fmvq').focus({preventScroll:true})}catch(e){}},0)};
+ $('#fmvlist').addEventListener('click',e=>{const b=e.target.closest('[data-mparent]');if(!b)return;target=b.dataset.mparent;draw()});
+ $('#fmvq').addEventListener('input',draw);$('#fmvqx').onclick=()=>{$('#fmvq').value='';draw();$('#fmvq').focus()};
+ $('#fmvx').onclick=$('#fmvcancel').onclick=close;ov.addEventListener('mousedown',e=>{if(e.target===ov)close()});
+ const pathMap=(p,a,b)=>p===a?b:p.startsWith(a+'/')?b+p.slice(a.length):p;
+ const buildPlan=(st,a,b)=>{
+  const ids=st.ids(),skip=new Set(['folders','settings','imgq']);
+  const fdoc=st.get('folders')||{list:[]},fl=Array.isArray(fdoc.list)?fdoc.list.filter(x=>typeof x==='string'):[];
+  const docs=ids.filter(id=>!skip.has(id)).map(id=>[id,st.get(id)]).filter(([,d])=>d&&typeof d==='object');
+  const all=new Set(fl);
+  docs.forEach(([,d])=>(Array.isArray(d.cats)?d.cats:[]).forEach(c=>{if(typeof c!=='string')return;let cur='';c.split('/').forEach(seg=>{cur+=(cur?'/':'')+seg;all.add(cur)})}));
+  if(!all.has(a))throw new Error('來源資料夾已不存在，請重新整理後再試');
+  const paths=[...all];
+  const map=c=>pathMap(c,a,b);
+  const newPaths=[...new Set(paths.map(map))].sort(sp);
+  const entries=[];
+  let changedPosts=0;
+  for(const [id,d] of docs){
+   if(!Array.isArray(d.cats))continue;
+   const cats=[...new Set(d.cats.map(c=>typeof c==='string'?map(c):c))];
+   if(!eq(cats,d.cats)){entries.push({id,doc:{...d,cats}});changedPosts++}
+  }
+  const nextFolders={...fdoc,list:newPaths};
+  if(!eq(nextFolders,fdoc))entries.push({id:'folders',doc:nextFolders});
+  const sd=st.get('settings');let nextSettings=null;
+  if(sd&&sd.sort&&sd.sort.f&&Array.isArray(sd.sort.f.o)){
+   const no=[...new Set(sd.sort.f.o.map(map))];if(!eq(no,sd.sort.f.o)){nextSettings={...sd,sort:{...sd.sort,f:{...sd.sort.f,o:no}}};entries.push({id:'settings',doc:nextSettings})}
+  }
+  return{entries,newPaths,map,changedPosts,allPaths:paths,settings:nextSettings};
+ };
+ const commit=async()=>{
+  const st=window.gStore&&gStore();if(!col||!st)throw new Error('請先登入 Google，並等雲端同步完成');
+  if(target===source||under(target,source))throw new Error('不能把資料夾移到自己或自己的子資料夾裡');
+  await window.gSync();if(st.hasConflict())throw new Error('有跨裝置衝突尚未處理，請先處理衝突再移動資料夾');
+  await st.refresh();if(st.dirty()||st.pendingIds().length||st.hasConflict()||st.hasBad())throw new Error('雲端還有未完成的儲存或衝突，這次沒有移動任何資料');
+  const fdoc=st.get('folders');if(!fdoc||!Array.isArray(fdoc.list))throw new Error('雲端資料夾清單尚未初始化，請先同步後再試');
+  const baseName=source.split('/').pop(),dest=target?target+'/'+baseName:baseName;
+  const plan=buildPlan(st,source,dest);
+  if(target&&!plan.allPaths.includes(target))throw new Error('目的地資料夾已不存在，請重新整理後再選一次');
+  if(dest===source)return{noop:true};
+  const duplicate=plan.allPaths.includes(dest);
+  if(duplicate){
+   const yes=await window.snsAsk({title:'發現同名資料夾',main:'目的地已經有同名資料夾「'+dest.replace(/\//g,' → ')+'」。',sub:'是否要合併這兩個資料夾？',lines:['同名子資料夾會自動逐層合併，不需要重複確認。','不同名稱的子資料夾、所有收藏文章及圖片引用都會保留。','合併只更新資料夾路徑，不會重新建立收藏或重新上傳圖片。'],cancel:'我再想想',ok:'合併'});
+   if(!yes)return{cancelled:true};
+  }
+  const map=plan.map;
+  // 最終目標若是同名合併，source 與 dest 會自然映射成一個完整路徑；descendant 也以相同 prefix 規則遞迴合併。
+  await st.atomicWriteMany(plan.entries);
+  folders=plan.newPaths;
+  /* 以已驗證的 Store 快照更新畫面，避免 refresh 後本機 posts 尚未收到非同步 onSnapshot 時短暫顯示舊路徑。 */
+  posts=st.ids().filter(id=>!['folders','settings','imgq'].includes(id)).map(id=>({id,...(st.get(id)||{})})).concat([...delHold.values()].filter(h=>!st.ids().includes(h.id))).sort((a,b)=>(b.t||0)-(a.t||0));
+  if(sel.c)sel.c=map(sel.c);
+  const reSet=set=>new Set([...set].map(map));open=reSet(open);open2=reSet(open2);
+  const seg=dest.split('/');for(let i=1;i<seg.length;i++)open.add(seg.slice(0,i).join('/'));open.add(dest);
+  sortS.f.o=[...new Set(sortS.f.o.map(map))];
+  const ca=list($('#c').value).map(nm).map(map);$('#c').value=[...new Set(ca)].join(', ');
+  // 最近使用的資料夾也跟著改路徑，避免留下失效路徑。
+  try{const k=rcfKey(),v=JSON.parse(ls(k)||'[]');if(Array.isArray(v))ls(k,JSON.stringify(v.map(x=>x&&typeof x.k==='string'?{...x,k:map(x.k)}:x)))}catch(e){}
+  render();return{dest,duplicate,changedPosts:plan.changedPosts,updated:plan.entries.length};
+ };
+ $('#fmvgo').onclick=async()=>{if(busy)return;busy=true;$('#fmvgo').disabled=true;$('#fmvcancel').disabled=true;$('#fmvmsg').textContent='正在檢查雲端資料…';try{
+  const r=await commit();if(r.cancelled){$('#fmvmsg').textContent='已取消，原資料夾沒有任何變更';return}
+  if(r.noop){$('#fmvmsg').textContent='這個資料夾已經在所選位置';return}
+  close();note2((r.duplicate?'已合併資料夾':'已移動資料夾')+'「'+r.dest.replace(/\//g,' → ')+'」，更新 '+r.changedPosts+' 筆收藏及 '+r.updated+' 筆雲端資料');
+ }catch(e){$('#fmvmsg').textContent='移動失敗，沒有套用本機變更：'+(e.message||e)}finally{busy=false;$('#fmvgo').disabled=false;$('#fmvcancel').disabled=false}};
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('o')&&!busy){e.stopImmediatePropagation();e.preventDefault();close()}},true);
+ return{open,close,isOpen:()=>ov.classList.contains('o')};
+})();
 /* ---- 資料夾 ⋮ 浮動選單 ---- */
 window.snsFpop=(()=>{const pop=document.createElement('div');pop.id='fpop';pop.className='fpop';pop.setAttribute('role','menu');pop.hidden=true;
- pop.innerHTML='<button type="button" role="menuitem" id="fpe">✎ 編輯</button><button type="button" role="menuitem" id="fpd" class="fpd">'+TRASH+'<span>刪除</span></button>';document.body.appendChild(pop);
+ pop.innerHTML='<button type="button" role="menuitem" id="fpe">✎ 編輯</button><button type="button" role="menuitem" id="fpm">↗ 移動</button><button type="button" role="menuitem" id="fpd" class="fpd">'+TRASH+'<span>刪除</span></button>';document.body.appendChild(pop);
  let cur='',btn=null,eat=false;
  const close=()=>{if(pop.hidden)return;pop.hidden=true;if(btn)btn.setAttribute('aria-expanded','false');btn=null;cur=''};
  const place=()=>{if(!btn)return;const r=btn.getBoundingClientRect(),W=document.documentElement.clientWidth,H=innerHeight;pop.style.left='0px';pop.style.top='0px';const pw=pop.offsetWidth,ph=pop.offsetHeight;
   let x=r.right-pw;x=Math.max(8,Math.min(x,W-pw-8));let y=r.bottom+4,side='down';if(y+ph>H-8){y=r.top-ph-4;side='up'}if(y<8){y=Math.max(8,Math.min(H-ph-8,r.top));side='side'}pop.style.left=Math.round(x)+'px';pop.style.top=Math.round(y)+'px';pop.dataset.side=side};
  const openAt=b=>{close();btn=b;cur=b.dataset.fm;$('#fpe').dataset.n=cur;pop.hidden=false;b.setAttribute('aria-expanded','true');place();try{$('#fpe').focus({preventScroll:true})}catch(x){}};
  $('#tl').addEventListener('click',e=>{const b=e.target.closest('.fmn[data-fm]');if(!b)return;e.stopPropagation();if(!pop.hidden&&btn===b){close();return}openAt(b)});
- pop.addEventListener('click',e=>{const d=e.target.closest('#fpd');if(e.target.closest('#fpe')){setTimeout(close,0);return}if(d){const p=cur;close();askDelFolder(p)}});
+ pop.addEventListener('click',e=>{const d=e.target.closest('#fpd'),m=e.target.closest('#fpm');if(e.target.closest('#fpe')){setTimeout(close,0);return}if(m){const p=cur;close();FolderMove.open(p);return}if(d){const p=cur;close();askDelFolder(p)}});
  /* 點選單外部：只關閉選單（這一下不會同時觸發底下的按鈕或關掉抽屜） */
  document.addEventListener('pointerdown',e=>{if(pop.hidden||pop.contains(e.target)||(btn&&btn.contains(e.target)))return;const other=e.target.closest&&e.target.closest('#tl .fmn');close();if(other)return;eat=true;setTimeout(()=>eat=false,600)},true);
  document.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
@@ -2976,7 +3145,44 @@ const xuOpen=on=>{$('#xuw').style.display=on?'flex':'none';$('#ust').style.displ
 $('#ufb').onclick=()=>$('#f').click();
 $('#uxb').onclick=()=>xuOpen($('#xuw').style.display==='none');
 $('#ust').onclick=()=>xuOpen(true);$('#ust').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();xuOpen(true)}};
-$('#xuc').onclick=()=>{$('#xu').value='';$('#ferr').textContent='';xuOpen(false)};
+/* V3.4.33：貼上 X／Twitter 或 YouTube 貼文網址時，直接由瀏覽器取得公開圖片／封面網址。
+   不呼叫 Vercel、不下載或上傳圖片；只在 paste 事件查一次，之後收藏仍只保存 ximgs 圖片網址。 */
+const XPASTE=(()=>{
+ const XHOST=new Set(['x.com','twitter.com','mobile.twitter.com','fxtwitter.com','vxtwitter.com','fixupx.com']);
+ const host=u=>String(u.hostname||'').toLowerCase().replace(/^www\./,'');
+ const xInfo=raw=>{try{const u=new URL(String(raw||'').trim());if(!/^https?:$/.test(u.protocol)||!XHOST.has(host(u)))return null;const m=u.pathname.match(/\/status(?:es)?\/(\d+)(?:\/(photo|video)\/(\d+))?(?=\/|$)/i);if(!m)return null;return{id:m[1],kind:(m[2]||'').toLowerCase(),index:m[3]?Math.max(1,+m[3]):0}}catch(e){return null}};
+ const ytInfo=raw=>{try{const u=new URL(String(raw||'').trim());if(!/^https?:$/.test(u.protocol))return null;const h=host(u);let id='';if(h==='youtu.be'){id=u.pathname.split('/').filter(Boolean)[0]||''}else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(h)){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else{const m=u.pathname.match(/^\/(shorts|live|embed)\/([\w-]{11})(?:\/|$)/);if(m)id=m[2]}}if(!/^[\w-]{11}$/.test(id))return null;return{id}}catch(e){return null}};
+ const publicXImage=raw=>{try{const u=new URL(String(raw||''));return u.protocol==='https:'&&u.hostname.toLowerCase()==='pbs.twimg.com'&&u.pathname.length>1?u.href:''}catch(e){return ''}};
+ const normalise=(arr)=>{if(!Array.isArray(arr))return[];const out=[],seen=new Set(),photoNo={n:0},videoNo={n:0};for(const m of arr){if(!m||typeof m!=='object')continue;const t=String(m.type||'').toLowerCase();let kind='',url='';if(t==='photo'||t==='image'){kind='photo';url=publicXImage(m.url||m.thumbnail_url)}else if(t==='video'||t==='gif'||t==='animated_gif'){kind='video';url=publicXImage(m.thumbnail_url)}if(!kind||!url||seen.has(url))continue;seen.add(url);const n=kind==='photo'?++photoNo.n:++videoNo.n;out.push({url,kind,kindIndex:n,label:kind==='photo'?'圖片 '+n:'影片封面 '+n})}return out};
+ const requestJson=async(url,parentSignal)=>{const c=new AbortController(),abort=()=>c.abort();if(parentSignal&&parentSignal.aborted)throw new Error('aborted');if(parentSignal)parentSignal.addEventListener('abort',abort,{once:true});const tm=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Accept':'application/json'},signal:c.signal});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();if(!j||typeof j!=='object')throw new Error('invalid json');return j}catch(e){if(parentSignal&&parentSignal.aborted)throw e;if(c.signal.aborted)throw new Error('timeout');throw e}finally{clearTimeout(tm);if(parentSignal)parentSignal.removeEventListener('abort',abort)}};
+ const parseFx=j=>{const code=Number(j&&j.code);if(code&&code!==200)throw new Error('FxTwitter code '+code);const t=j&&(j.tweet||j.status);if(!t)throw new Error('FxTwitter response missing tweet');const md=t.media&&typeof t.media==='object'?t.media:null;if(!md)return[];let all=Array.isArray(md.all)?md.all:null;if(!all)all=[...(Array.isArray(md.photos)?md.photos:[]),...(Array.isArray(md.videos)?md.videos:[])];const out=normalise(all);if(all.length&&!out.length)throw new Error('FxTwitter media unusable');return out};
+ const parseVx=j=>{if(j&&(j.error||j.code&&Number(j.code)>=400))throw new Error('VxTwitter error');const a=Array.isArray(j&&j.media_extended)?j.media_extended:[];const out=normalise(a);if(a.length&&!out.length)throw new Error('VxTwitter media unusable');return out};
+ const fetchX=async(id,signal)=>{try{return parseFx(await requestJson('https://api.fxtwitter.com/status/'+encodeURIComponent(id),signal))}catch(e){if(signal&&signal.aborted)throw e;return parseVx(await requestJson('https://api.vxtwitter.com/Twitter/status/'+encodeURIComponent(id),signal))}};
+ const imageInfo=(url,signal,ms=8000)=>new Promise(resolve=>{const im=new Image();let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(tm);if(signal)signal.removeEventListener('abort',ab);im.onload=im.onerror=null;resolve(v)};const tm=setTimeout(()=>finish({width:0,height:0}),ms),ab=()=>{try{im.src=''}catch(e){}finish({width:0,height:0})};if(signal){if(signal.aborted){finish({width:0,height:0});return}signal.addEventListener('abort',ab,{once:true})}try{im.referrerPolicy='no-referrer'}catch(e){}im.onload=()=>finish({width:im.naturalWidth||0,height:im.naturalHeight||0});im.onerror=()=>finish({width:0,height:0});im.src=url});
+ const probeYT=async(id,signal)=>{const max='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg',a=await imageInfo(max,signal);if(a.width>120)return max;if(signal&&signal.aborted)return null;const hq='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',b=await imageInfo(hq,signal);return b.width>120&&b.height>90?hq:null};
+ const preselect=(items,info)=>{if(!info||!info.kind||!info.index)return-1;const target=info.kind==='photo'?'photo':'video';return items.findIndex(x=>x.kind===target&&x.kindIndex===info.index)};
+ return{xInfo,ytInfo,fetchX,imageInfo,probeYT,preselect};
+})();
+let xmiItems=[],xmiSelected=new Set(),xmiFocus=null,xmiPasteRun=0,xmiAbort=null;
+const xmiClose=()=>{const el=$('#xmi');if(!el||!el.classList.contains('o'))return;el.classList.remove('o');$('#xmi-grid').innerHTML='';xmiItems=[];xmiSelected.clear();const b=xmiFocus;xmiFocus=null;try{b&&document.contains(b)&&b.focus({preventScroll:true})}catch(e){}};
+const xmiDraw=()=>{const grid=$('#xmi-grid');grid.innerHTML=xmiItems.map((x,i)=>{const dup=xims.includes(x.url),on=xmiSelected.has(i),video=x.kind==='video';return'<button type="button" class="xmi-item'+(on?' on':'')+(dup?' dup':'')+'" data-xmi="'+i+'" aria-pressed="'+(on?'true':'false')+'"'+(dup?' disabled':'')+'><span class="xmi-thumb"><img src="'+esc(x.url)+'" referrerpolicy="no-referrer" alt="" draggable="false">'+(video?'<span class="xmi-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>':'')+'<span class="xmi-check"'+(on?'':' hidden')+' aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+(dup?'<span class="xmi-dup">已加入</span>':'')+'</span><span class="xmi-meta"><span class="xmi-name">'+esc(x.label)+'</span><span class="xmi-kind">'+(video?'影片':'圖片')+'</span></span></button>'}).join('');xmiUpdate()};
+const xmiUpdate=()=>{const n=xmiSelected.size,eligible=xmiItems.reduce((a,x)=>a+(xims.includes(x.url)?0:1),0),all=eligible>0&&n===eligible;$('#xmi-count').textContent='已選取 '+n+' 張，加入後照原貼文順序放進圖片清單。';$('#xmi-add').textContent='加入（'+n+'）';$('#xmi-add').disabled=n===0;$('#xmi-all').textContent=all?'取消全選':'全選'};
+const xmiOpen=(items,selected)=>{xmiItems=items;xmiSelected=new Set(selected.filter(i=>items[i]&&!xims.includes(items[i].url)));$('#sm').textContent='';xmiFocus=$('#xu');$('#xmi-sub').textContent='這篇推文找到 '+items.length+' 個媒體，勾選要加入的圖片或影片封面';xmiDraw();$('#xmi').classList.add('o');try{$('#xmi-close').focus()}catch(e){}};
+$('#xmi-close').onclick=xmiClose;$('#xmi-cancel').onclick=xmiClose;$('#xmi').addEventListener('mousedown',e=>{if(e.target===$('#xmi'))xmiClose()});
+$('#xmi-grid').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-xmi]');if(!b||b.disabled)return;const i=+b.dataset.xmi;if(xmiSelected.has(i))xmiSelected.delete(i);else xmiSelected.add(i);b.classList.toggle('on',xmiSelected.has(i));b.setAttribute('aria-pressed',xmiSelected.has(i)?'true':'false');const ck=b.querySelector('.xmi-check');if(ck)ck.hidden=!xmiSelected.has(i);xmiUpdate()});
+$('#xmi-all').onclick=()=>{const eligible=xmiItems.map((x,i)=>({x,i})).filter(v=>!xims.includes(v.x.url)).map(v=>v.i);const all=eligible.length>0&&eligible.every(i=>xmiSelected.has(i));if(all)eligible.forEach(i=>xmiSelected.delete(i));else eligible.forEach(i=>xmiSelected.add(i));xmiItems.forEach((x,i)=>{const b=$('#xmi-grid').querySelector('[data-xmi="'+i+'"]');if(b){b.classList.toggle('on',xmiSelected.has(i));b.setAttribute('aria-pressed',xmiSelected.has(i)?'true':'false');const ck=b.querySelector('.xmi-check');if(ck)ck.hidden=!xmiSelected.has(i)}});xmiUpdate()};
+$('#xmi-add').onclick=()=>{const chosen=xmiItems.filter((x,i)=>xmiSelected.has(i)&&!xims.includes(x.url));if(!chosen.length)return;chosen.forEach(x=>{if(!xims.includes(x.url))xims.push(x.url)});drawShots();$('#sm').textContent='已加入 '+chosen.length+' 張外部圖片（直接引用網址，不會上傳到 Google 雲端硬碟）';xmiClose();xuOpen(false)};
+const setXmiBusy=on=>{$('#xu').disabled=on;$('#xua').disabled=on;};
+const runMediaPaste=async(raw)=>{const xi=XPASTE.xInfo(raw),yi=xi?null:XPASTE.ytInfo(raw);if(!xi&&!yi)return;const run=++xmiPasteRun;if(xmiAbort)try{xmiAbort.abort()}catch(e){}xmiAbort=new AbortController();const signal=xmiAbort.signal,er=$('#ferr'),m=$('#sm');er.textContent='';m.textContent='';setXmiBusy(true);m.textContent=xi?'正在直接取得推文圖片／影片封面…':'正在確認 YouTube 影片封面…';
+ try{if(xi){let items=await XPASTE.fetchX(xi.id,signal);if(signal.aborted||run!==xmiPasteRun)return;if(!items.length){er.textContent='這篇推文沒有圖片或影片';return}
+   const tested=await Promise.all(items.map(async x=>({x,ok:(await XPASTE.imageInfo(x.url,signal)).width>0})));if(signal.aborted||run!==xmiPasteRun)return;items=tested.filter(v=>v.ok).map(v=>v.x);if(!items.length){er.textContent='抓不到這篇推文的圖片，請改貼圖片網址';return}
+   if(items.length===1){const u=items[0].url;if(xims.includes(u)){er.textContent='這張外部圖片已經加過了';return}xims.push(u);drawShots();m.textContent='已加入推文圖片（直接引用網址，不會上傳到 Google 雲端硬碟）';xuOpen(false);return}
+   const preferred=XPASTE.preselect(tested.map(v=>v.x),xi),selected=preferred>=0&&items.some(x=>x.url===tested[preferred].x.url)?[items.findIndex(x=>x.url===tested[preferred].x.url)]:[];xmiOpen(items,selected);return
+  }
+  const cover=await XPASTE.probeYT(yi.id,signal);if(signal.aborted||run!==xmiPasteRun)return;if(!cover){er.textContent='抓不到這支 YouTube 影片的封面，請改貼圖片網址';return}if(xims.includes(cover)){er.textContent='這張外部圖片已經加過了';return}xims.push(cover);drawShots();m.textContent='已加入 YouTube 影片封面（'+(cover.endsWith('/maxresdefault.jpg')?'maxresdefault':'hqdefault')+'，直接引用網址，不會上傳到 Google 雲端硬碟）';xuOpen(false)
+ }catch(e){if(signal.aborted||run!==xmiPasteRun)return;er.textContent=xi?'抓不到這篇推文的圖片，請改貼圖片網址':'抓不到這支 YouTube 影片的封面，請改貼圖片網址'}finally{if(run===xmiPasteRun){setXmiBusy(false);xmiAbort=null;if(m.textContent.startsWith('正在'))m.textContent=''}}};
+$('#xu').addEventListener('paste',e=>{const raw=String(e.clipboardData&&e.clipboardData.getData('text/plain')||'').trim();if(!raw)return;if(!XPASTE.xInfo(raw)&&!XPASTE.ytInfo(raw))return;e.preventDefault();$('#xu').value=raw;runMediaPaste(raw)});
+$('#xuc').onclick=()=>{xmiPasteRun++;if(xmiAbort)try{xmiAbort.abort()}catch(e){}xmiAbort=null;setXmiBusy(false);xmiClose();$('#xu').value='';$('#ferr').textContent='';$('#sm').textContent='';xuOpen(false)};
 $('#xu').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#xua').click()}if(e.key==='Escape'){e.stopPropagation();$('#xuc').click()}};
 $('#xua').onclick=async()=>{const er=$('#ferr'),m=$('#sm'),v=XIMG.valid($('#xu').value);er.textContent='';if(v.err){er.textContent=v.err;return}
  if(xims.includes(v.url)){er.textContent='這張外部圖片已經加過了';return}
@@ -3163,7 +3369,7 @@ window.snsBatch=(()=>{const LS=$('#ls');let anchor=null,drag=null,td=null,lp=nul
   else{bsel.has(id)?bsel.delete(id):bsel.add(id);anchor=id}
   paint()};
  const inLs=t=>t&&t.closest&&t.closest('#ls');
- const free=t=>t.closest('[data-alc],input,select,textarea');
+ const free=t=>t.closest('[data-fnav],[data-alc],input,select,textarea');
  /* 1) 批次模式：卡片內任何點擊都只做選取（在 window 捕獲階段最先攔截，按鈕、連結、圖片、明細都不會被觸發） */
  window.addEventListener('click',e=>{if(!bmode||!inLs(e.target)||free(e.target))return;e.preventDefault();e.stopImmediatePropagation();if(Date.now()<suppress)return;const c=e.target.closest('[data-cid]');if(c)pick(c.dataset.cid,e.ctrlKey||e.metaKey,e.shiftKey)},true);
  ['auxclick','dblclick','contextmenu','dragstart'].forEach(t=>window.addEventListener(t,e=>{if(bmode&&inLs(e.target)&&!free(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true));
@@ -3286,7 +3492,7 @@ const GG=window.snsGoogle;
   const st=$('#st');if(st)st.classList.toggle('lgdup',show&&st.textContent.trim()===ST)};
  if(GG){const su=GG.setUser.bind(GG);GG.setUser=u=>{su(u);upd()}}
  const st=$('#st');if(st)new MutationObserver(upd).observe(st,{childList:true,characterData:true,subtree:true});
- window.snsLoginHint=upd;upd()})();window.SNS_VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||'3.4.31';/* V3.2.4：版本號改讀 app-version，公告視窗底部不再停在 3.2.0 */
+ window.snsLoginHint=upd;upd()})();window.SNS_VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||'3.4.33';/* V3.2.4：版本號改讀 app-version，公告視窗底部不再停在 3.2.0 */
 const note=t=>{$('#st').textContent=t;setTimeout(()=>{if($('#st').textContent===t)$('#st').textContent=''},5000)};
 const A={tok:'',exp:0,sub:'',tsub:'',locked:false};
 const gisReady=()=>new Promise((res,rej)=>{let n=0;(function w(){if(window.google&&google.accounts&&google.accounts.oauth2)return res();if(++n>100)return rej(new Error('Google 登入元件載入失敗，請檢查網路'));setTimeout(w,100)})()});
@@ -3311,6 +3517,7 @@ const io={
 readRows:async rows=>{const out=[];for(let i=0;i<rows.length;i+=100){const part=rows.slice(i,i+100);const qs=part.map(r=>'ranges='+rng('A'+r+':B'+r)).join('&');const r=await J(SH+ids.sid+'/values:batchGet?majorDimension=ROWS&valueRenderOption=UNFORMATTED_VALUE&'+qs);(r.valueRanges||[]).forEach(v=>out.push((v.values&&v.values[0])||null))}return out},
  load:async()=>{const r=await J(SH+ids.sid+'/values/'+rng('A:B')+'?majorDimension=ROWS&valueRenderOption=UNFORMATTED_VALUE');return r.values||[]},
  write:async(ups,clr)=>{const data=[...ups.map(u=>({range:"'"+ids.title.replace(/'/g,"''")+"'!A"+u.row+':B'+u.row,values:[[u.id,u.j]]})),...clr.map(r=>({range:"'"+ids.title.replace(/'/g,"''")+"'!A"+r+':B'+r,values:[['','']]}))];for(let i=0;i<data.length;i+=300)await JP(SH+ids.sid+'/values:batchUpdate',{valueInputOption:'RAW',data:data.slice(i,i+300)})},
+ writeAtomic:async ups=>{const data=ups.map(u=>({range:"'"+ids.title.replace(/'/g,"''")+"'!A"+u.row+':B'+u.row,values:[[u.id,u.j]]}));if(!data.length)return;const bytes=new TextEncoder().encode(JSON.stringify({valueInputOption:'RAW',data})).length;if(bytes>1600000)throw new Error('這次移動涉及的資料量較大（超過安全單次寫入大小），沒有修改任何資料；請先縮小移動範圍或分批整理');if(data.length>800)throw new Error('這次移動涉及的資料筆數較多（超過單次安全更新數），沒有修改任何資料；請先分批整理');return JP(SH+ids.sid+'/values:batchUpdate',{valueInputOption:'RAW',data})},
  append:async rows=>{let first=0;for(let i=0;i<rows.length;i+=300){const r=await JP(SH+ids.sid+'/values/'+rng('A:B')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{values:rows.slice(i,i+300)});const m=/!A(\d+)/.exec((r.updates&&r.updates.updatedRange)||'');if(!m)throw new Error('寫入位置讀取失敗');if(i===0)first=+m[1]}return first}
 };
 function makeStore(io,onErr,onState,onConflict,opts){
@@ -3401,8 +3608,41 @@ function makeStore(io,onErr,onState,onConflict,opts){
   for(const id of confIds){const c=conf.get(id);hold(id);if(c.kind==='del')docs.delete(id);else docs.set(id,clone(c.merged||c.mine))}
   if(conf.size)tellConf();
   emit()}
+ let atomicBusy=false;
+ async function atomicWriteMany(entries){
+  if(atomicBusy)throw new Error('另一個資料夾整理工作正在進行，請稍後再試');
+  if(flushing||pend.size||conf.size||bad.size)throw new Error('雲端還有未完成的儲存或跨裝置衝突，請先同步完成再移動資料夾');
+  const items=[],seen=new Set();
+  for(const x of entries||[]){
+   if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id))continue;seen.add(x.id);
+   if(!rowOf.has(x.id))throw new Error('找不到「'+x.id+'」的雲端資料列，為避免部分移動，已取消操作');
+   const doc=clone(x.doc),j=JSON.stringify(doc);
+   if(j.length>LIM)throw new Error('資料「'+x.id+'」超過 Google 試算表單格安全長度，沒有修改任何資料');
+   JSON.parse(j);items.push({id:x.id,row:rowOf.get(x.id),j,doc});
+  }
+  if(!items.length)return{count:0};
+  if(items.length>800)throw new Error('這次移動涉及的資料筆數較多，超過單次安全更新數，沒有修改任何資料');
+  atomicBusy=true;
+  try{
+   const latest=await io.readRows(items.map(x=>x.row));
+   for(let i=0;i<items.length;i++){
+    const rr=latest[i],remote=rr&&rr[0]===items[i].id?parse(rr):null,old=base.get(items[i].id);
+    if(!remote||!eq(remote,old))throw new Error('雲端資料在移動前剛有變動（'+items[i].id+'），為避免覆蓋另一台裝置的修改，這次沒有移動；請同步後再試');
+   }
+   const ups=items.map(({id,row,j})=>({id,row,j}));
+   try{await io.writeAtomic(ups)}catch(writeErr){
+    // 若回應遺失但 Sheets 已完整寫入，讀回確認後仍可視為成功；否則不更新本機快照。
+    let verified=false;try{const check=await io.readRows(items.map(x=>x.row));verified=check.every((rr,i)=>rr&&rr[0]===items[i].id&&parse(rr)&&eq(parse(rr),items[i].doc))}catch(e){}
+    if(!verified)throw new Error('單次雲端批次寫入未能確認完整成功，已停止後續處理；請先按同步確認雲端狀態再重試（'+(writeErr.message||'寫入失敗')+'）');
+   }
+   const back=await io.readRows(items.map(x=>x.row));
+   if(!back.every((rr,i)=>rr&&rr[0]===items[i].id&&parse(rr)&&eq(parse(rr),items[i].doc)))throw new Error('雲端回讀結果與預期不一致；請先按同步確認資料狀態，這次不會在本機假裝完成');
+   items.forEach(x=>{docs.set(x.id,clone(x.doc));base.set(x.id,clone(x.doc));bad.delete(x.id);pend.delete(x.id);forced.delete(x.id)});
+   emit();onState&&onState('saved');return{count:items.length};
+  }finally{atomicBusy=false}
+ }
  const api={
-  dirty:()=>pend.size>0||!!flushing||conf.size>0||bad.size>0,
+  dirty:()=>pend.size>0||!!flushing||conf.size>0||bad.size>0||atomicBusy,
   hasBad:()=>bad.size>0,
   get:id=>clone(docs.get(id)),
   ids:()=>[...docs.keys()],
@@ -3412,8 +3652,8 @@ function makeStore(io,onErr,onState,onConflict,opts){
   badMsg:()=>bad.size?[...bad.values()][0]:'',
   serialize:(o)=>serialize('?',o).j,
   hasConflict:()=>conf.size>0,
-  flush,load,
-  refresh(){if(refreshing)return refreshing;refreshing=(async()=>{try{await flush()}catch(e){if(!e.permanent)throw e}await load()})().finally(()=>{refreshing=null});return refreshing},
+  flush,load,atomicWriteMany,
+  refresh(){if(atomicBusy)return Promise.reject(new Error('資料夾正在移動，請稍後再同步'));if(refreshing)return refreshing;refreshing=(async()=>{try{await flush()}catch(e){if(!e.permanent)throw e}await load()})().finally(()=>{refreshing=null});return refreshing},
   resolve(mode){
    for(const [id,c] of [...conf]){
     if(c.kind==='edit'){if(mode==='mine'){docs.set(id,clone(c.merged));forced.add(id);pend.set(id,'w')}else{docs.set(id,clone(c.remote));base.set(id,clone(c.remote))}}
@@ -3421,9 +3661,9 @@ function makeStore(io,onErr,onState,onConflict,opts){
     else if(c.kind==='del'){if(mode==='mine'){docs.delete(id);forced.add(id);pend.set(id,'d')}else{docs.set(id,clone(c.remote));base.set(id,clone(c.remote))}}
     conf.delete(id)}
    tellConf();emit();if(pend.size)sched()},
-  set(id,o){bad.delete(id);docs.set(id,clone(o));pend.set(id,'w');sched();emit()},
-  update(id,p){if(!docs.has(id)){const e=new Error('這筆收藏已經被刪除，或還沒同步到這台裝置，請按右上角 ⟳ 重新整理');e.code='not-found';throw e}bad.delete(id);docs.set(id,{...docs.get(id),...clone(p)});pend.set(id,'w');sched();emit()},
-  del(id){bad.delete(id);docs.delete(id);pend.set(id,'d');sched();emit()},
+  set(id,o){if(atomicBusy)throw new Error('資料夾正在移動，請稍後再操作');bad.delete(id);docs.set(id,clone(o));pend.set(id,'w');sched();emit()},
+  update(id,p){if(atomicBusy)throw new Error('資料夾正在移動，請稍後再操作');if(!docs.has(id)){const e=new Error('這筆收藏已經被刪除，或還沒同步到這台裝置，請按右上角 ⟳ 重新整理');e.code='not-found';throw e}bad.delete(id);docs.set(id,{...docs.get(id),...clone(p)});pend.set(id,'w');sched();emit()},
+  del(id){if(atomicBusy)throw new Error('資料夾正在移動，請稍後再操作');bad.delete(id);docs.delete(id);pend.set(id,'d');sched();emit()},
   col:{doc:id=>({set:async o=>api.set(id,o),update:async p=>api.update(id,p),delete:async()=>api.del(id)}),onSnapshot(f){subs.push(f);emit()}}
  };
  return api}
